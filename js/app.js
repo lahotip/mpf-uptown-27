@@ -31,6 +31,24 @@ const loading = (msg = 'Loading…') => { const b = document.querySelector('.bod
 const field = (id, label, val = '', extra = '') => `<div class="field"><label class="lbl" for="${id}">${esc(label)}</label><input class="in" id="${id}" value="${esc(val)}" ${extra}></div>`;
 const area = (id, label, val = '', extra = '') => `<div class="field"><label class="lbl" for="${id}">${esc(label)}</label><textarea class="in" id="${id}" ${extra}>${esc(val)}</textarea></div>`;
 const val = (id) => (document.getElementById(id) || {}).value || '';
+function printDoc(html, title) {
+  const old = document.title;
+  const prev = document.getElementById('printdoc'); if (prev) prev.remove();
+  const d = document.createElement('div'); d.id = 'printdoc'; d.innerHTML = html; document.body.appendChild(d);
+  document.title = title; document.body.classList.add('printing');
+  const done = () => { document.body.classList.remove('printing'); document.title = old; d.remove(); window.removeEventListener('afterprint', done); };
+  window.addEventListener('afterprint', done);
+  window.print();
+}
+function download(name, text, type) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], { type }));
+  a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+const csvCell = (v) => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+const stamp = () => new Date().toISOString().slice(0, 10);
+const safeName = (t) => String(t).replace(/[^\w\-]+/g, '_').replace(/^_+|_+$/g, '');
 const list = (arr) => `<ul class="t">${arr.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`;
 
 function frame({ title, sub, body, bar = '' }) {
@@ -182,6 +200,7 @@ function renderProjection() {
   if (bar) bar.remove();
   if (canEdit) {
     document.querySelector('.app').insertAdjacentHTML('beforeend', `<div class="bottom" id="pjbar"><button class="btn alt" data-act="pjsave">Save draft</button><button class="btn" data-act="pjsubmit">${S.eff.role === 'director' ? 'Submit to Treasurer' : 'Submit'}</button></div>`);
+    if (!PJ.exists || PJ.status === 'draft') document.getElementById('sub').insertAdjacentHTML('beforeend', `<button class="btn red" data-act="pjdiscard" style="flex:none;margin-top:8px">${PJ.exists ? 'Discard this draft' : 'Reset to template'}</button><div class="hint">${PJ.exists ? 'Deletes your saved draft and starts again from the template.' : 'Clears what you typed and starts again from the template.'}</div>`);
   }
   recalc();
 }
@@ -209,19 +228,36 @@ async function saveProjection(status) {
 }
 
 // ---- ideas / objectives ----
+let ID = null;
 async function subIdeas(ev) {
   const plan = (await F.get('plans/' + ev.id)) || {};
-  const keep = plan.objKeep || ev.objectives.map((_, i) => i);
-  const short = plan.shortlist || [];
-  const chosen = plan.chosen === undefined ? -1 : plan.chosen;
-  const sb = document.getElementById('sub');
-  sb.innerHTML = `<div class="card"><b>Objectives (suggested, not final)</b><div class="hint">Untick any you do not want. Keep 3 to 5.</div>
+  const extra = (plan.extra || (plan.custom || []).map((t) => ({ title: t, desc: '', cost: '', short: false }))).map((x) => ({ ...x, id: x.id || uid() }));
+  const chosen = plan.chosenKey !== undefined ? plan.chosenKey : (typeof plan.chosen === 'number' && plan.chosen >= 0 ? 'b' + plan.chosen : '');
+  ID = { ev, keep: plan.objKeep || ev.objectives.map((_, i) => i), short: plan.shortlist || [], extra, chosen, theme: plan.theme || '', venue: plan.venue || '' };
+  renderIdeas();
+}
+function syncIdeas() {
+  if (!ID || !document.querySelector('.ob')) return;
+  ID.keep = [...document.querySelectorAll('.ob')].filter((c) => c.checked).map((c) => +c.dataset.i);
+  ID.short = [...document.querySelectorAll('.id')].filter((c) => c.checked).map((c) => +c.dataset.i);
+  ID.extra = ID.extra.map((x) => ({ ...x, title: val('xt-' + x.id), desc: val('xd-' + x.id), cost: val('xc-' + x.id), short: document.getElementById('xs-' + x.id).checked }));
+  const ch = document.querySelector('input[name=chosen]:checked'); ID.chosen = ch ? ch.value : '';
+  ID.theme = val('theme'); ID.venue = val('venue');
+}
+function renderIdeas() {
+  const { ev, keep, short, extra, chosen } = ID;
+  document.getElementById('sub').innerHTML = `<div class="card"><b>Objectives (suggested, not final)</b><div class="hint">Untick any you do not want. Keep 3 to 5.</div>
     ${ev.objectives.map((o, i) => `<label class="chk"><input type="checkbox" class="ob" data-i="${i}" ${keep.includes(i) ? 'checked' : ''}><span><b>${esc(o.title)}</b><br><span class="hint">${esc(o.target)}</span></span></label>`).join('')}</div>
     <div class="card"><b>Idea options</b><div class="hint">Shortlist the ones you like and mark one as the chosen idea.</div>
     ${ev.ideas.map((o, i) => `<div class="chk"><input type="checkbox" class="id" data-i="${i}" aria-label="Shortlist ${esc(o.title)}" ${short.includes(i) ? 'checked' : ''}><div style="flex:1"><b>${esc(o.title)}</b> ${o.cost ? pill('Cost: ' + o.cost, 'gray') : ''}<div class="hint">${esc(o.desc)}</div>
-    <label class="hint"><input type="radio" name="chosen" value="${i}" ${chosen === i ? 'checked' : ''}> Chosen idea</label></div></div>`).join('')}</div>
-    <div class="card">${area('custom', 'Your own ideas (one per line)', (plan.custom || []).join('\n'))}
-    <div class="grid2" style="margin-top:8px">${field('theme', 'Theme', plan.theme || '')}${field('venue', 'Venue', plan.venue || '')}</div>
+    <label class="hint"><input type="radio" name="chosen" value="b${i}" ${chosen === 'b' + i ? 'checked' : ''}> Chosen idea</label></div></div>`).join('')}</div>
+    <div class="card"><b>Your own ideas</b><div class="hint">Add as many as you like.</div>
+    ${extra.map((x) => `<div class="line"><div class="field"><label class="lbl" for="xt-${x.id}">Idea</label><input class="in" id="xt-${x.id}" value="${esc(x.title)}"></div>
+      <div class="field" style="margin-top:6px"><label class="lbl" for="xd-${x.id}">Details</label><textarea class="in" id="xd-${x.id}" style="min-height:70px">${esc(x.desc)}</textarea></div>
+      <div class="field" style="margin-top:6px"><label class="lbl" for="xc-${x.id}">Rough cost (optional)</label><input class="in" id="xc-${x.id}" value="${esc(x.cost)}"></div>
+      <div class="row" style="margin-top:8px"><label class="hint"><input type="checkbox" id="xs-${x.id}" ${x.short ? 'checked' : ''}> Shortlist</label><label class="hint"><input type="radio" name="chosen" value="x${x.id}" ${chosen === 'x' + x.id ? 'checked' : ''}> Chosen idea</label><button class="lnk bad" data-act="delidea" data-id="${x.id}">Remove</button></div></div>`).join('')}
+    <button class="btn alt sm" data-act="addidea" style="margin-top:8px">+ Add an idea</button></div>
+    <div class="card"><div class="grid2">${field('theme', 'Theme', ID.theme)}${field('venue', 'Venue', ID.venue)}</div>
     <div class="hint" style="margin-top:6px">Use roles, not personal names, in notes.</div></div>
     <button class="btn" data-act="saveideas" style="flex:none">Save</button>`;
 }
@@ -254,7 +290,8 @@ async function momPage() {
   if (arg) {
     const m = await F.get('mom/' + arg);
     if (!m) { location.hash = '#/mom'; return; }
-    frame({ title: m.title, body: momRead(m) + '<a class="btn alt" href="#/mom" style="flex:none">Back</a>' });
+    CURMOM = m;
+    frame({ title: m.title, body: momRead(m) + '<button class="btn" data-act="mompdfread" style="flex:none">Print / Save as PDF</button><a class="btn alt" href="#/mom" style="flex:none">Back</a>' });
     return;
   }
   const rows = (await F.list('mom', 'status', 'published')).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
@@ -288,8 +325,10 @@ async function sCalendar() {
   frame({ title: 'Event calendar', body: `<div class="card hint">Set the confirmed date for each event, then publish. Directors see only published dates.</div>
   ${S.EV.map((e) => { const k = K[e.id] || {}; const c = C[e.id]; return `<div class="card"><div class="row"><b>${esc(e.name)}</b>${c ? pill(c.date === k.confirmedDate ? 'Published' : 'Changed', c.date === k.confirmedDate ? 'green' : 'amber') : pill('Not published', 'gray')}</div>
   <div class="hint">Director proposed: ${k.proposedDate ? esc(fmtDate(k.proposedDate)) : 'nothing yet'} · Template: ${esc(fmtDate(e.date))}</div>
-  <div class="field" style="margin-top:6px"><label class="lbl" for="cd-${e.id}">Confirmed date</label><input class="in cd" id="cd-${e.id}" data-id="${e.id}" type="date" value="${esc(k.confirmedDate || '')}"></div></div>`; }).join('')}
-  <div class="row" style="gap:10px"><button class="btn alt" data-act="calsave">Save dates</button><button class="btn" data-act="calpub">Save and publish</button></div>` });
+  <div class="field" style="margin-top:6px"><label class="lbl" for="cd-${e.id}">Confirmed date</label><input class="in cd" id="cd-${e.id}" data-id="${e.id}" type="date" value="${esc(k.confirmedDate || '')}"></div>
+  ${c ? `<button class="lnk bad" data-act="calunpub" data-id="${e.id}" style="margin-top:6px">Unpublish this date (published: ${esc(fmtDate(c.date))})</button>` : ''}</div>`; }).join('')}
+  <div class="row" style="gap:10px"><button class="btn alt" data-act="calsave">Save dates</button><button class="btn" data-act="calpub">Save and publish</button></div>
+  ${pubs.length ? '<button class="btn red" data-act="calunpuball" style="flex:none;margin-top:10px">Unpublish the whole calendar</button><div class="hint">Directors stop seeing the dates. Your confirmed dates stay saved here, so you can publish again later.</div>' : ''}` });
 }
 async function sMeetings() {
   const arg = location.hash.split('/')[2] || '';
@@ -298,6 +337,7 @@ async function sMeetings() {
     const m = arg === 'new' ? { id: uid(), isNew: true } : await F.get('meetings/' + arg).then((x) => ({ ...x, id: arg }));
     frame({ title: arg === 'new' ? 'New meeting' : 'Meeting', body: `<div class="card">${field('m-title', 'Title', m.title || 'BOD meeting')}${field('m-date', 'Date', m.date || '', 'type="date"')}${field('m-where', 'Time and venue', m.where || '')}${area('m-agenda', 'Agenda (one item per line, add the portfolio in brackets)', m.agenda || '', 'style="min-height:160px"')}</div>
     <button class="btn" data-act="meetsave" data-id="${m.id}" style="flex:none">Save meeting</button>
+    <button class="btn alt" data-act="meetshare" style="flex:none;background:#E3F6EA;border-color:#9ED7B2;color:#0F5C32">Share on WhatsApp</button>
     ${arg !== 'new' ? `<button class="btn alt" data-act="meetmom" data-id="${m.id}" style="flex:none">Create MOM from this meeting</button><button class="btn red" data-act="meetdel" data-id="${m.id}" style="flex:none">Delete</button>` : ''}
     <a class="btn alt" href="#/meetings" style="flex:none">Back</a>` });
     return;
@@ -305,7 +345,7 @@ async function sMeetings() {
   const rows = (await F.list('meetings')).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
   frame({ title: 'BOD meetings', body: `<a class="btn" href="#/meetings/new" style="flex:none">+ Plan a meeting</a>${rows.map((m) => `<a class="tile" href="#/meetings/${m.id}"><span>${esc(m.title)}<br><span class="hint">${esc(fmtDate(m.date))}</span></span><span>›</span></a>`).join('') || '<div class="card hint">No meetings planned.</div>'}` });
 }
-let MM = null;
+let MM = null, CURMOM = null;
 async function secMom(arg) {
   frame({ title: 'MOM', body: '' }); loading();
   if (arg) {
@@ -329,8 +369,18 @@ function renderMomEditor() {
   <div class="hint">Status: ${m.status === 'published' ? 'Published. All directors can read it.' : 'Draft. Only office-bearers can see it.'}</div>
   <button class="btn alt" data-act="momsave" style="flex:none">Save draft</button>
   <button class="btn" data-act="mompub" style="flex:none">${m.status === 'published' ? 'Save and keep published' : 'Publish to all directors'}</button>
+  <button class="btn alt" data-act="mompdf" style="flex:none">Print / Save as PDF</button>
   ${m.status === 'published' ? '<button class="btn red" data-act="momunpub" style="flex:none">Unpublish</button>' : ''}
   <a class="btn alt" href="#/mom" style="flex:none">Back</a>` });
+}
+function momPrintHtml(m) {
+  const rows = (m.actions || []).filter((a) => a.text).map((a) => `<tr><td>${esc(a.text)}</td><td>${esc(ownerName(a.owner))}</td><td>${a.due ? esc(fmtDate(a.due)) : ''}</td></tr>`).join('');
+  const sec = (h, t) => (t ? `<h3>${h}</h3><p style="white-space:pre-wrap">${esc(t)}</p>` : '');
+  return `<div class="pd"><div class="pdh">MPF Uptown · Minutes of Meeting</div><h1>${esc(m.title || 'Minutes of Meeting')}</h1>
+  <p><b>Date:</b> ${esc(fmtDate(m.date))}</p>${m.attendees ? `<p><b>Present:</b> ${esc(m.attendees)}</p>` : ''}
+  ${sec('Agenda', m.agenda)}${sec('Decisions', m.decisions)}
+  ${rows ? `<h3>Action items</h3><table><tr><th>Action</th><th>Owner</th><th>Due</th></tr>${rows}</table>` : ''}
+  <div class="pdf">Printed on ${esc(fmtDate(stamp()))} · FY ${esc(S.CFG.year)}</div></div>`;
 }
 function readMom() {
   const { m, actions } = MM;
@@ -366,13 +416,19 @@ async function tBudgets() {
   const bar = `<div class="bottom"><button class="btn alt" data-act="bsave">Save</button><button class="btn" data-act="bpub">Save and publish</button></div>`;
   frame({
     title: 'Event budgets', bar,
-    body: `<div class="card" id="bsum"></div><div class="hint">Each event starts at its SOP percentage of receipts. Type a different percentage to override, and give a reason. Common events (Mahesh Gaurav and Mahesh Idol) start at ₹ per member × members.</div>
+    body: `<div class="card" id="bsum"></div><div class="grid2"><button class="btn alt" data-act="bprint">Print / Save as PDF</button><button class="btn alt" data-act="bcsv">Export to Excel (CSV)</button></div><div class="hint">Each event starts at its SOP percentage of receipts. Type a different percentage to override, and give a reason. Common events (Mahesh Gaurav and Mahesh Idol) start at ₹ per member × members.</div>
     ${S.EV.map((e) => `<div class="card" id="bc-${e.id}"><div class="row"><b>${esc(e.name)}</b><span id="bp-${e.id}"></span></div>
       <div class="hint" id="bd-${e.id}"></div>
       <div class="grid2" style="margin-top:8px;align-items:end"><div class="field"><label class="lbl" for="bo-${e.id}">Override %</label><input class="in" id="bo-${e.id}" type="number" inputmode="decimal" step="0.1" value="${esc(TB.B[e.id].overridePct)}" data-in="bov" data-id="${e.id}"></div><div style="text-align:right"><div class="lbl">Final budget</div><div class="num" id="bf-${e.id}" style="font-size:18px"></div></div></div>
       <div class="field" style="margin-top:6px"><label class="lbl" for="br-${e.id}">Reason for override</label><input class="in" id="br-${e.id}" value="${esc(TB.B[e.id].reason)}" data-in="brs" data-id="${e.id}"></div></div>`).join('')}`,
   });
   brecalc();
+}
+function budgetRows() {
+  return S.EV.map((e) => {
+    const b = TB.B[e.id], d = allocation(e, S.settings, null), a = allocation(e, S.settings, b.overridePct), pub = TB.pub[e.id];
+    return { name: e.name, basis: e.rule ? 'Rs ' + S.settings.commonPerMember + ' x members' : 'SOP ' + e.sop + '%', def: d, ov: b.overridePct === '' ? '' : num(b.overridePct), final: a, reason: b.reason, pub: pub === undefined ? 'Not published' : pub === a ? 'Published' : 'Published ' + pub };
+  });
 }
 function brecalc() {
   let alloc = 0; const rec = receipts(S.settings);
@@ -511,6 +567,11 @@ const ACT = {
   // projection
   addline: () => { PJ.lines.push({ cat: 'Other', item: 'New item', basis: 'fixed', q: { m: 'fixed', n: 1 }, rate: 0, past: '', tip: '' }); renderProjection(); const t = prompt('Name of the new expense line', 'New item'); if (t) { PJ.lines[PJ.lines.length - 1].item = t; renderProjection(); } },
   delline: (el) => { PJ.lines.splice(+el.dataset.i, 1); renderProjection(); },
+  pjdiscard: async () => {
+    if (!confirm(PJ.exists ? 'Discard this draft projection? It will be deleted and you will start again from the template.' : 'Clear your changes and start again from the template?')) return;
+    if (PJ.exists) await F.del('projections/' + PJ.ev.id);
+    toast('Draft discarded'); await subProjection(PJ.ev);
+  },
   pjsave: async () => { await saveProjection('draft'); toast('Draft saved'); renderProjection(); },
   pjsubmit: async () => {
     if (!PJ.t || PJ.budget === null) { toast('Your budget is not published yet. Save as draft for now.', true); return; }
@@ -518,23 +579,34 @@ const ACT = {
     if (PJ.t.state === 'over' && !confirm('This is over budget and needs BOD approval. Submit anyway?')) return;
     await saveProjection('submitted'); toast('Submitted to the Treasurer'); location.hash = '#/home';
   },
+  addidea: () => { syncIdeas(); const id = uid(); ID.extra.push({ id, title: '', desc: '', cost: '', short: false }); renderIdeas(); const el = document.getElementById('xt-' + id); if (el) el.focus(); },
+  delidea: (el) => { syncIdeas(); ID.extra = ID.extra.filter((x) => x.id !== el.dataset.id); if (ID.chosen === 'x' + el.dataset.id) ID.chosen = ''; renderIdeas(); },
   saveideas: async () => {
-    const eid = S.eff.eventId;
-    const chosen = document.querySelector('input[name=chosen]:checked');
-    await F.put('plans/' + eid, {
-      objKeep: [...document.querySelectorAll('.ob')].filter((c) => c.checked).map((c) => +c.dataset.i),
-      shortlist: [...document.querySelectorAll('.id')].filter((c) => c.checked).map((c) => +c.dataset.i),
-      chosen: chosen ? +chosen.value : -1,
-      custom: val('custom').split('\n').map((x) => x.trim()).filter(Boolean), theme: val('theme'), venue: val('venue'),
-    });
-    toast('Saved');
+    syncIdeas();
+    const extra = ID.extra.filter((x) => x.title.trim()).map((x) => ({ id: x.id, title: x.title.trim(), desc: x.desc.trim(), cost: x.cost.trim(), short: !!x.short }));
+    const chosenKey = ID.chosen.startsWith('x') && !extra.some((x) => 'x' + x.id === ID.chosen) ? '' : ID.chosen;
+    await F.put('plans/' + ID.ev.id, { objKeep: ID.keep, shortlist: ID.short, extra, chosenKey, custom: [], theme: ID.theme, venue: ID.venue });
+    ID.extra = extra; ID.chosen = chosenKey; renderIdeas(); toast('Saved');
   },
   propose: async () => { const d = val('prop'); if (!d) { toast('Pick a date first', true); return; } await F.put('calendar/' + S.eff.eventId, { proposedDate: d }); toast('Sent to the Secretary'); },
 
   // secretary
+  calunpub: async (el) => { if (!confirm('Unpublish this date? Directors will stop seeing it.')) return; await F.del('calendarPub/' + el.dataset.id); toast('Unpublished'); sCalendar(); },
+  calunpuball: async () => {
+    if (!confirm('Unpublish the whole calendar? Directors will see no dates until you publish again. Your confirmed dates stay saved.')) return;
+    const pubs = await F.list('calendarPub'); for (const p of pubs) await F.del('calendarPub/' + p.id);
+    toast('Calendar unpublished'); sCalendar();
+  },
+  meetshare: () => {
+    const t = val('m-title') || 'BOD meeting', d = val('m-date'), w = val('m-where'), a = val('m-agenda').trim();
+    const msg = `*${t}*\n${d ? 'Date: ' + fmtDate(d) + '\n' : ''}${w ? 'Time and venue: ' + w + '\n' : ''}${a ? '\nAgenda:\n' + a + '\n' : ''}\n- Secretary, MPF Uptown`;
+    window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+  },
+  mompdf: () => { const m = { ...MM.m, ...readMom() }; printDoc(momPrintHtml(m), 'MOM_' + safeName(m.title) + '_' + (m.date || stamp())); },
+  mompdfread: () => { printDoc(momPrintHtml(CURMOM), 'MOM_' + safeName(CURMOM.title) + '_' + (CURMOM.date || stamp())); },
   calsave: async () => { await saveCal(false); },
   calpub: async () => { await saveCal(true); },
-  meetsave: async (el) => { await F.put('meetings/' + el.dataset.id, { title: val('m-title'), date: val('m-date'), where: val('m-where'), agenda: val('m-agenda') }); toast('Saved'); location.hash = '#/meetings'; },
+  meetsave: async (el) => { await F.put('meetings/' + el.dataset.id, { title: val('m-title'), date: val('m-date'), where: val('m-where'), agenda: val('m-agenda') }); toast('Saved. Tap Share on WhatsApp to tell the BOD.'); const tg = '#/meetings/' + el.dataset.id; if (location.hash === tg) route(); else location.hash = tg; },
   meetdel: async (el) => { if (confirm('Delete this meeting?')) { await F.del('meetings/' + el.dataset.id); location.hash = '#/meetings'; } },
   meetmom: async (el) => { const id = uid(); await F.put('mom/' + id, { title: 'MOM: ' + val('m-title'), date: val('m-date'), agenda: val('m-agenda'), decisions: '', attendees: '', actions: [], status: 'draft' }); location.hash = '#/mom/' + id; },
   momaddact: () => { Object.assign(MM, { m: { ...MM.m, ...readMom() } }); MM.actions.push({ text: '', owner: 'all', due: '' }); renderMomEditor(); },
@@ -544,6 +616,22 @@ const ACT = {
   momunpub: async () => { await F.put('mom/' + MM.m.id, { ...readMom(), status: 'draft' }); toast('Unpublished'); location.hash = '#/mom'; },
 
   // treasurer
+  bprint: () => {
+    const rows = budgetRows(), rec = receipts(S.settings), tot = rows.reduce((x, r) => x + r.final, 0), min = rec * num(S.settings.reservePct) / 100;
+    const html = `<div class="pd"><div class="pdh">MPF Uptown · FY ${esc(S.CFG.year)}</div><h1>Event budgets</h1>
+    <p>Members ${esc(S.settings.members)} × ₹${esc(S.settings.sharePerMember)} + interest ₹${esc(S.settings.interest)} = receipts <b>${inr(rec)}</b>. Allocated <b>${inr(tot)}</b>. Unallocated <b>${inr(rec - tot)}</b> (minimum reserve ${inr(min)}).</p>
+    <table><tr><th>Event</th><th>Basis</th><th>Default ₹</th><th>Override %</th><th>Final budget ₹</th><th>Reason for override</th><th>Status</th></tr>
+    ${rows.map((r) => `<tr><td>${esc(r.name)}</td><td>${esc(r.basis)}</td><td class="r">${inr(r.def)}</td><td class="r">${r.ov === '' ? '' : esc(r.ov) + '%'}</td><td class="r"><b>${inr(r.final)}</b></td><td>${esc(r.reason)}</td><td>${esc(r.pub)}</td></tr>`).join('')}
+    <tr><td colspan="4"><b>Total allocated</b></td><td class="r"><b>${inr(tot)}</b></td><td colspan="2"></td></tr></table>
+    <div class="pdf">Printed on ${esc(fmtDate(stamp()))} from the planner screen, including any unsaved changes.</div></div>`;
+    printDoc(html, 'Event_budgets_FY' + safeName(S.CFG.year) + '_' + stamp());
+  },
+  bcsv: () => {
+    const rows = budgetRows(), rec = receipts(S.settings);
+    const lines = [['Event', 'Basis', 'Default budget', 'Override %', 'Final budget', 'Reason for override', 'Status'], ...rows.map((r) => [r.name, r.basis, r.def, r.ov, r.final, r.reason, r.pub]), [], ['Receipts', '', '', '', rec], ['Total allocated', '', '', '', rows.reduce((x, r) => x + r.final, 0)]];
+    download('Event_budgets_FY' + safeName(S.CFG.year) + '_' + stamp() + '.csv', '\ufeff' + lines.map((l) => l.map(csvCell).join(',')).join('\r\n'), 'text/csv;charset=utf-8');
+    toast('Downloaded');
+  },
   yearsave: async () => {
     const s = { members: num(val('y-members')), sharePerMember: num(val('y-share')), interest: num(val('y-int')), reservePct: num(val('y-res')), commonPerMember: num(val('y-cpm')) };
     await F.put('settings/year', s); S.settings = { ...S.settings, ...s }; toast('Year plan saved');
