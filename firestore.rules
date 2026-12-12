@@ -52,7 +52,7 @@ service cloud.firestore {
         || (mine(eid)
             && resource.data.status in ['draft', 'returned']
             && request.resource.data.status in ['draft', 'submitted']);
-      allow delete: if isPres();
+      allow delete: if isPres() || (mine(eid) && resource.data.status == 'draft');
     }
 
     // ---- ideas, objectives chosen, task ticks ----
