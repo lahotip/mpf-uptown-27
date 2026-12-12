@@ -1,5 +1,5 @@
-import * as F from './fb.js';
-import { inr, num, receipts, allocation, ctxFor, qtyOf, rateOf, totals, addDays, fmtDate, templateLines } from './calc.js';
+import * as F from './fb.js?v=3';
+import { inr, num, receipts, allocation, ctxFor, qtyOf, rateOf, totals, addDays, fmtDate, templateLines } from './calc.js?v=3';
 
 const $app = document.getElementById('app');
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -291,7 +291,7 @@ async function momPage() {
     const m = await F.get('mom/' + arg);
     if (!m) { location.hash = '#/mom'; return; }
     CURMOM = m;
-    frame({ title: m.title, body: momRead(m) + '<button class="btn" data-act="mompdfread" style="flex:none">Print / Save as PDF</button><a class="btn alt" href="#/mom" style="flex:none">Back</a>' });
+    frame({ title: m.title, body: momRead(m) + '<button class="btn" data-act="mompdfread" style="flex:none">Print / Save as PDF</button><button class="btn alt" data-act="momdlread" style="flex:none">Download file (Word)</button><a class="btn alt" href="#/mom" style="flex:none">Back</a>' });
     return;
   }
   const rows = (await F.list('mom', 'status', 'published')).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
@@ -370,6 +370,8 @@ function renderMomEditor() {
   <button class="btn alt" data-act="momsave" style="flex:none">Save draft</button>
   <button class="btn" data-act="mompub" style="flex:none">${m.status === 'published' ? 'Save and keep published' : 'Publish to all directors'}</button>
   <button class="btn alt" data-act="mompdf" style="flex:none">Print / Save as PDF</button>
+  <button class="btn alt" data-act="momdl" style="flex:none">Download file (Word)</button>
+  ${m.isNew ? '' : '<button class="btn red" data-act="momdel" style="flex:none">Delete this MOM</button>'}
   ${m.status === 'published' ? '<button class="btn red" data-act="momunpub" style="flex:none">Unpublish</button>' : ''}
   <a class="btn alt" href="#/mom" style="flex:none">Back</a>` });
 }
@@ -381,6 +383,11 @@ function momPrintHtml(m) {
   ${sec('Agenda', m.agenda)}${sec('Decisions', m.decisions)}
   ${rows ? `<h3>Action items</h3><table><tr><th>Action</th><th>Owner</th><th>Due</th></tr>${rows}</table>` : ''}
   <div class="pdf">Printed on ${esc(fmtDate(stamp()))} · FY ${esc(S.CFG.year)}</div></div>`;
+}
+function momDownload(m) {
+  const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>${esc(m.title)}</title><style>body{font-family:Arial;font-size:11pt}table{border-collapse:collapse}td,th{border:1px solid #888;padding:4px 6px}</style></head><body>${momPrintHtml(m)}</body></html>`;
+  download('MOM_' + safeName(m.title || 'MOM') + '_' + (m.date || stamp()) + '.doc', html, 'application/msword');
+  toast('Downloaded');
 }
 function readMom() {
   const { m, actions } = MM;
@@ -603,6 +610,12 @@ const ACT = {
     window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank', 'noopener');
   },
   mompdf: () => { const m = { ...MM.m, ...readMom() }; printDoc(momPrintHtml(m), 'MOM_' + safeName(m.title) + '_' + (m.date || stamp())); },
+  momdl: () => { const m = { ...MM.m, ...readMom() }; momDownload(m); },
+  momdlread: () => momDownload(CURMOM),
+  momdel: async () => {
+    if (!confirm('Delete this MOM permanently?' + (MM.m.status === 'published' ? ' It is published, so directors will lose access to it.' : ''))) return;
+    await F.del('mom/' + MM.m.id); toast('MOM deleted'); location.hash = '#/mom';
+  },
   mompdfread: () => { printDoc(momPrintHtml(CURMOM), 'MOM_' + safeName(CURMOM.title) + '_' + (CURMOM.date || stamp())); },
   calsave: async () => { await saveCal(false); },
   calpub: async () => { await saveCal(true); },
