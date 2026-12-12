@@ -1,0 +1,174 @@
+{
+ "year": "2027-28",
+ "defaults": {
+  "members": 180,
+  "sharePerMember": 10500,
+  "interest": 80000,
+  "reservePct": 5,
+  "commonPerMember": 500
+ },
+ "finance": [
+  "Budget: the incoming BOD prepares an itemised budget for each event, considering previous experience and costs; the BOD approves the operating budget (Article VIII).",
+  "No additional financial burden on any Member, Chairman or Director during any program apart from the annual subscription.",
+  "Once the budget is approved, the Director or Chairman organises the event within the budget (Article IX B).",
+  "If expenses go above the program budget, the BOD must approve it. If the excess is more than 10% of the approved budget, sanction is needed from the AGM.",
+  "Payments up to Rs 1,000 can be cash or bearer cheque; above that by crossed cheque, on signed bills authorised by the President and the Director.",
+  "Deviation from the SOP needs approval of the Additional Governor and MFCT at least two months before implementation."
+ ],
+ "process": [
+  "Each event has a committee headed by the Director; the Director, Secretary and President form it, and the committee chooses an event chairman.",
+  "Invite the Dy., Jt. or Additional Governor to the committee meeting so any inconsistency with the SOP is flagged early.",
+  "After the event, share the report with photos with the Digital Connect Director.",
+  "Present the physical and financial report in the BOD meeting, with justification for any excess."
+ ],
+ "sponsorEvents": [
+  "samvid",
+  "digital_referral",
+  "bop_sports"
+ ],
+ "roles": [
+  {
+   "portfolio": "President",
+   "objective": "Every portfolio has an approved plan",
+   "target": "All Directors submit plan, budget and calendar by [30 April]",
+   "why": "Playbook; bye-law requires itemised budgets"
+  },
+  {
+   "portfolio": "President",
+   "objective": "Every event inside its budget",
+   "target": "Net cost <= 110% of allocation; overruns approved before spend",
+   "why": "4 of 13 lines overran >10% in 2025-26"
+  },
+  {
+   "portfolio": "President",
+   "objective": "Attendance",
+   "target": ">= 60% average per half-year",
+   "why": "Bye-law norm; recent show-up 55-85%"
+  },
+  {
+   "portfolio": "President",
+   "objective": "Regular BOD",
+   "target": "Monthly meeting with quorum of 8",
+   "why": "Bye-law"
+  },
+  {
+   "portfolio": "Secretary",
+   "objective": "AGM on time",
+   "target": "Held by 31 Jan; never after 10 Feb",
+   "why": "Bye-law"
+  },
+  {
+   "portfolio": "Secretary",
+   "objective": "Records and communication",
+   "target": "Minutes in 7 days; membership and attendance records updated before AGM",
+   "why": "Bye-law"
+  },
+  {
+   "portfolio": "Secretary",
+   "objective": "Capture event data",
+   "target": "Headcount, guests and sponsor value recorded for every event",
+   "why": "Several past events had no headcount"
+  },
+  {
+   "portfolio": "Treasurer",
+   "objective": "Budget approved early",
+   "target": "BOD approves budget in April/May",
+   "why": "Bye-law Art. VIII"
+  },
+  {
+   "portfolio": "Treasurer",
+   "objective": "Visible monthly numbers",
+   "target": "Monthly statement to BOD >= 1 week before meeting; traffic-light dashboard",
+   "why": "Bye-law"
+  },
+  {
+   "portfolio": "Treasurer",
+   "objective": "Prompt payments and compliance",
+   "target": "Claims paid within 7 days of signed bill; filings on time; audit and review on time",
+   "why": "Bye-law"
+  },
+  {
+   "portfolio": "Treasurer",
+   "objective": "Cash cushion",
+   "target": "Contingency >= 5% of receipts; closing balance >= Rs 1,00,000",
+   "why": "2025-26 closing balance Rs 74,494"
+  },
+  {
+   "portfolio": "Immediate Past President",
+   "objective": "Knowledge handover",
+   "target": "Event playbooks in month 1; >= 10 lessons documented",
+   "why": "Three years of data now exist"
+  },
+  {
+   "portfolio": "Immediate Past President",
+   "objective": "Mentor the new Directors",
+   "target": "Mentor 2-3 first-time Directors",
+   "why": "Playbook"
+  },
+  {
+   "portfolio": "President Elect - MDR",
+   "objective": "Retention",
+   "target": ">= [90%] at renewal [baseline needed]",
+   "why": "Show-up of 55-78% is a risk signal"
+  },
+  {
+   "portfolio": "President Elect - MDR",
+   "objective": "Onboarding",
+   "target": "90-day journey for every new member; greetings on every birthday/anniversary",
+   "why": "Playbook"
+  },
+  {
+   "portfolio": "President Elect - MDR",
+   "objective": "Early warning",
+   "target": "Call members below 40% attendance in Q1",
+   "why": "Bye-law: 60% attendance norm"
+  }
+ ],
+ "keyDates": [
+  {
+   "when": "April",
+   "what": "New BOD forms; bank signatories updated",
+   "owner": "President / Treasurer"
+  },
+  {
+   "when": "April-May",
+   "what": "Budget approved by BOD",
+   "owner": "Treasurer"
+  },
+  {
+   "when": "Within 2 months of year end",
+   "what": "Thorough review of accounts",
+   "owner": "Treasurer"
+  },
+  {
+   "when": "Within 3 months of year end",
+   "what": "Statutory audit",
+   "owner": "Treasurer"
+  },
+  {
+   "when": "Monthly",
+   "what": "Statement of accounts to BOD, >= 1 week before meeting",
+   "owner": "Treasurer"
+  },
+  {
+   "when": "Dec-Jan (no later than 10 Feb)",
+   "what": "AGM",
+   "owner": "Secretary"
+  },
+  {
+   "when": "7 days before AGM",
+   "what": "Audited accounts to members",
+   "owner": "Treasurer"
+  },
+  {
+   "when": "March",
+   "what": "Projects report to MFCT",
+   "owner": "President"
+  },
+  {
+   "when": "After every event",
+   "what": "Report + photos in 48 h; expense sheet in 7 days",
+   "owner": "Each Director"
+  }
+ ]
+}

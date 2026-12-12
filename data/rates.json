@@ -1,0 +1,194 @@
+[
+ {
+  "item": "Lunch (veg thali)",
+  "rate": "Rs 300",
+  "unit": "per plate",
+  "note": "Ashirwad 2026"
+ },
+ {
+  "item": "Breakfast (poha, wada, tea)",
+  "rate": "Rs 70",
+  "unit": "per plate",
+  "note": "Ashirwad 2026"
+ },
+ {
+  "item": "Brunch (misal, idli, sprouts, tea)",
+  "rate": "Rs 243",
+  "unit": "per plate",
+  "note": "JOL 2026 (Rs 62,000 / 255)"
+ },
+ {
+  "item": "Referral breakfast at banquet",
+  "rate": "Rs 250",
+  "unit": "per head",
+  "note": "2026; minimum bill applied"
+ },
+ {
+  "item": "Dinner caterer",
+  "rate": "Rs 250",
+  "unit": "per plate",
+  "note": "PRIB 2025 (285 plates)"
+ },
+ {
+  "item": "Breakfast + lunch (conclave)",
+  "rate": "Rs 150 + 250",
+  "unit": "per head",
+  "note": "SAMVID 2025"
+ },
+ {
+  "item": "Food for a 2-day sports event",
+  "rate": "~Rs 1,500",
+  "unit": "per participant",
+  "note": "BCL 2025 (Rs 2.64L)"
+ },
+ {
+  "item": "Auditorium hire",
+  "rate": "Rs 10.5k-20.8k",
+  "unit": "per event",
+  "note": "Ashirwad 2023-2026"
+ },
+ {
+  "item": "School hall",
+  "rate": "Rs 5,000",
+  "unit": "per event",
+  "note": "JOL, PRIB H1 2026"
+ },
+ {
+  "item": "Banquet hall (celebration)",
+  "rate": "Rs 43,000",
+  "unit": "per event",
+  "note": "PRIB H2 2025"
+ },
+ {
+  "item": "Banquet + food package (festival)",
+  "rate": "Rs 1.9L",
+  "unit": "per event",
+  "note": "Diwali 2025; headcount not recorded"
+ },
+ {
+  "item": "Resort, 2 days",
+  "rate": "Rs 6.6L",
+  "unit": "per event",
+  "note": "Picnic 2025-26; headcount not recorded"
+ },
+ {
+  "item": "Cricket ground",
+  "rate": "Rs 45,000",
+  "unit": "per tournament",
+  "note": "BCL 2025"
+ },
+ {
+  "item": "Sound system",
+  "rate": "Rs 12,000",
+  "unit": "per event",
+  "note": "Ashirwad 2025"
+ },
+ {
+  "item": "Screen 8x12",
+  "rate": "Rs 9,000",
+  "unit": "per event",
+  "note": "Ashirwad 2026"
+ },
+ {
+  "item": "Chairs, tables, dais, mic",
+  "rate": "Rs 10,300",
+  "unit": "per event",
+  "note": "Ashirwad 2026"
+ },
+ {
+  "item": "LED screen",
+  "rate": "Rs 8,000",
+  "unit": "per event",
+  "note": "PRIB 2025"
+ },
+ {
+  "item": "Mandap / tables and chairs",
+  "rate": "Rs 3.9k-8k",
+  "unit": "per event",
+  "note": "JOL 2025, Ashirwad 2025"
+ },
+ {
+  "item": "Photographer",
+  "rate": "Rs 2,000",
+  "unit": "per event",
+  "note": "Every year"
+ },
+ {
+  "item": "Videographer",
+  "rate": "Rs 7k-10k",
+  "unit": "per event",
+  "note": "SAMVID, Diwali 2025"
+ },
+ {
+  "item": "Drum-circle (djembe) session",
+  "rate": "Rs 35,000",
+  "unit": "per event",
+  "note": "JOL 2026"
+ },
+ {
+  "item": "Mentalist",
+  "rate": "Rs 17,000",
+  "unit": "per event",
+  "note": "JOL 2025"
+ },
+ {
+  "item": "Sufi night",
+  "rate": "Rs 25,000",
+  "unit": "per event",
+  "note": "Picnic 2025-26"
+ },
+ {
+  "item": "Bhajan group",
+  "rate": "Rs 27,000",
+  "unit": "per event",
+  "note": "PRIB 2025"
+ },
+ {
+  "item": "Dhol",
+  "rate": "Rs 2.5k-10.1k",
+  "unit": "per event",
+  "note": "JOL 2023, Diwali 2025"
+ },
+ {
+  "item": "Umpires (cricket)",
+  "rate": "Rs 42,000",
+  "unit": "per tournament",
+  "note": "BCL 2025"
+ },
+ {
+  "item": "T-shirts",
+  "rate": "~Rs 335",
+  "unit": "per player",
+  "note": "BCL 2025 (Rs 57.4k)"
+ },
+ {
+  "item": "Trophies and medals",
+  "rate": "Rs 18k-32k",
+  "unit": "per tournament",
+  "note": "BCL, Other sports 2025"
+ },
+ {
+  "item": "Return gifts",
+  "rate": "Rs 18,200",
+  "unit": "per event",
+  "note": "Diwali 2025"
+ },
+ {
+  "item": "Flex / banner",
+  "rate": "Rs 650-2,200",
+  "unit": "per event",
+  "note": "JOL, SAMVID"
+ },
+ {
+  "item": "Guest charge",
+  "rate": "Rs 500",
+  "unit": "per guest",
+  "note": "Ashirwad, JOL, Referral, Birthday"
+ },
+ {
+  "item": "Birthday / anniversary gifts",
+  "rate": "Rs 18,400",
+  "unit": "per year",
+  "note": "PRIB 2025-26"
+ }
+]

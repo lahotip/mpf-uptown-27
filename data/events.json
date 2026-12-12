@@ -1,0 +1,3074 @@
+[
+ {
+  "id": "ashirwad_samaroh",
+  "name": "Ashirwad Samaroh",
+  "type": "Chapter",
+  "month": "April",
+  "date": "2027-04-11",
+  "sop": 8,
+  "rule": null,
+  "showUp": 0.78,
+  "regsPerMember": 1.888888888888889,
+  "guestCharge": 500,
+  "guests": 0,
+  "sponsor": 0,
+  "share": 1,
+  "sponsorAllowed": false,
+  "bylaws": [
+   "Section 5: organised by the President-Elect as per the SOP.",
+   "Objective: have blessings from a Spiritual Leader for the new BOD and members, for a wonderful year ahead."
+  ],
+  "objectives": [
+   {
+    "title": "Lock venue, speaker and stage early",
+    "target": "All three confirmed in writing by 15 March"
+   },
+   {
+    "title": "Strong family turnout",
+    "target": ">= 75% of member families attend; show-up >= 80% of registrations"
+   },
+   {
+    "title": "Dignified, well-timed program",
+    "target": "Start and end on time; proper seating; 2 participation moments for kids/youth"
+   },
+   {
+    "title": "Cost discipline",
+    "target": "Net cost <= allocation and <= Rs 450 per attendee"
+   },
+   {
+    "title": "Capture and share",
+    "target": "Report + photos to Digital Connect in 48 h; >= 100 member sankalps collected"
+   }
+  ],
+  "ideas": [
+   {
+    "title": "Sankalp Wall",
+    "desc": "Every member writes a yearly goal on a leaf/card and pins it to a tree installation",
+    "cost": "Low"
+   },
+   {
+    "title": "Baton Handover Ceremony",
+    "desc": "Outgoing and incoming BOD pass the baton on stage",
+    "cost": "Low"
+   },
+   {
+    "title": "Family Wellness Segment",
+    "desc": "Short pranayama/meditation session by a guest expert",
+    "cost": "Low-Med"
+   },
+   {
+    "title": "Bhajan Evening",
+    "desc": "Short live bhajan by member families",
+    "cost": "Medium"
+   }
+  ],
+  "lines": [
+   {
+    "cat": "Venue",
+    "item": "Auditorium / hall hire",
+    "basis": "fixed",
+    "q": {
+     "m": "fixed",
+     "n": 1
+    },
+    "rate": 12000,
+    "past": "Rs 10.6k-20.8k (2023, 2025, 2026)",
+    "tip": "Confirm setup and cleanup hours are in the hire period"
+   },
+   {
+    "cat": "Food",
+    "item": "Breakfast + tea (early arrivals)",
+    "basis": "per attendee",
+    "q": {
+     "m": "att",
+     "k": 0.55,
+     "r": "round"
+    },
+    "rate": 70,
+    "past": "Rs 70/plate (2026); ~55% took breakfast",
+    "tip": "Order for the share who actually take it"
+   },
+   {
+    "cat": "Food",
+    "item": "Lunch plates",
+    "basis": "per attendee",
+    "q": {
+     "m": "att",
+     "k": 1.0,
+     "r": null
+    },
+    "rate": 300,
+    "past": "Rs 300/plate (2026); 270 came, 250 paid",
+    "tip": "Order for expected attendees + ~5%; lock headcount 5 days before"
+   },
+   {
+    "cat": "AV & furniture",
+    "item": "Screen 8x12",
+    "basis": "fixed",
+    "q": {
+     "m": "fixed",
+     "n": 1
+    },
+    "rate": 9000,
+    "past": "Rs 9,000 (2026)",
+    "tip": null
+   },
+   {
+    "cat": "AV & furniture",
+    "item": "Chairs, tables, dais, cooler, mic",
+    "basis": "fixed",
+    "q": {
+     "m": "fixed",
+     "n": 1
+    },
+    "rate": 10300,
+    "past": "Rs 10,300 (2026); sound Rs 12,000 (2025)",
+    "tip": "Check whether hall includes basic sound"
+   },
+   {
+    "cat": "Photography",
+    "item": "Photographer",
+    "basis": "fixed",
+    "q": {
+     "m": "fixed",
+     "n": 1
+    },
+    "rate": 2000,
+    "past": "Rs 2,000 every year",
+    "tip": "Ask for edited photos in 48 h"
+   },
+   {
+    "cat": "Decoration",
+    "item": "Flowers, backdrop, diyas, rangoli",
+    "basis": "fixed",
+    "q": {
+     "m": "fixed",
+     "n": 1
+    },
+    "rate": 3500,
+    "past": "Rs 0.4k-8.6k",
+    "tip": "Reusable decor saves money year to year"
+   },
+   {
+    "cat": "Gifts",
+    "item": "Speaker felicitation, prasad, BOD plants/frames",
+    "basis": "fixed",
+    "q": {
+     "m": "fixed",
+     "n": 1
+    },
+    "rate": 4500,
+    "past": "Rs 4.2k-13.5k",
+    "tip": null
+   },
+   {
+    "cat": "Kids",
+    "item": "Kids snacks and small gifts",
+    "basis": "fixed",
+    "q": {
+     "m": "fixed",
+     "n": 1
+    },
+    "rate": 1000,
+    "past": "Rs 1.2k (2026)",
+    "tip": null
+   },
+   {
+    "cat": "Printing",
+    "item": "Invitations, flex, stationery, food tokens",
+    "basis": "fixed",
+    "q": {
+     "m": "fixed",
+     "n": 1
+    },
+    "rate": 900,
+    "past": "Rs 0.2k-1.5k",
+    "tip": null
+   },
+   {
+    "cat": "Misc",
+    "item": "Cleaning, parking support, porter, cash items",
+    "basis": "fixed",
+    "q": {
+     "m": "fixed",
+     "n": 1
+    },
+    "rate": 2000,
+    "past": "Rs 1.3k-4.8k",
+    "tip": null
+   }
+  ],
+  "tasks": [
+   {
+    "task": "BOD approves concept, objectives and budget",
+    "days": 120,
+    "owner": "Director"
+   },
+   {
+    "task": "Confirm speaker and date",
+    "days": 100,
+    "owner": "Director"
+   },
+   {
+    "task": "Book venue and stage setup",
+    "days": 90,
+    "owner": "Director"
+   },
+   {
+    "task": "Check SOP; request deviation approval if needed (>= 2 months ahead)",
+    "days": 75,
+    "owner": "Director"
+   },
+   {
+    "task": "Caterer quotes (3) and menu tasting",
+    "days": 50,
+    "owner": "Chair"
+   },
+   {
+    "task": "Open registration; share invitation",
+    "days": 35,
+    "owner": "Secretary"
+   },
+   {
+    "task": "Order gifts, flex, printing",
+    "days": 21,
+    "owner": "Chair"
+   },
+   {
+    "task": "Lock headcount; reminder #1",
+    "days": 7,
+    "owner": "Secretary"
+   },
+   {
+    "task": "Reminder #2; final run-sheet; AV check",
+    "days": 2,
+    "owner": "Chair"
+   },
+   {
+    "task": "EVENT DAY",
+    "days": 0,
+    "owner": "Chair"
+   },
+   {
+    "task": "Report + photos to Digital Connect (48 h)",
+    "days": -2,
+    "owner": "Director"
+   },
+   {
+    "task": "Expense sheet with all bills in one PDF (7 days)",
+    "days": -7,
+    "owner": "Director"
+   },
+   {
+    "task": "Feedback summary and lessons for next year",
+    "days": -14,
+    "owner": "Director"
+   }
+  ],
+  "vendors": [
+   "Venue / auditorium",
+   "Caterer",
+   "Sound / AV / screen",
+   "Decorator / florist",
+   "Photographer",
+   "Gift supplier",
+   "Printer (flex, invites)"
+  ],
+  "lessons": [
+   "Catering is about 70% of cost, so plate count drives the budget.",
+   "2026: 345 registered, 270 came (22% no-show). Reminders and a firm headcount date protect catering spend.",
+   "Venue hire has ranged Rs 10-21k; negotiate early and check what is included.",
+   "Speaker hospitality is small but easy to forget: water, fruit, coconut, dry fruits."
+  ]
+ },
+ {
+  "id": "prib",
+  "name": "PRIB - Celebrations & Image Building",
+  "type": "Portfolio",
+  "month": "Apr-Mar",
+  "date": "2027-09-12",
+  "sop": 2,
+  "rule": null,
+  "showUp": 0.7,
+  "regsPerMember": 0.8333333333333334,
+  "guestCharge": 500,
+  "guests": 0,
+  "sponsor": 0,
+  "share": 1,
+  "sponsorAllowed": false,
+  "bylaws": [
+   "Section 16 (Public Relations): create a positive image of MPF within the Maheshwari community and society at large.",
+   "16.2 Arrange publication of MPF programs in local, regional and national newspapers and magazines.",
+   "16.3 Attend community and society events and represent MPF and MFCT; write appreciation or congratulation letters where required.",
+   "16.4 Promote the flagship events of MPF.",
+   "16.5 Use the network across Maharashtra to solicit student applications for Gift of Education.",
+   "16.6 Finalise the year's Special Invitees list by end of May, invite them personally to flagship events and share the list with BODs."
+  ],
+  "objectives": [
+   {
+    "title": "Celebrate members regularly",
+    "target": "2 half-yearly birthday/anniversary celebrations; >= 70% show-up of registrations (H1 2026: 55%)"
+   },
+   {
+    "title": "Keep celebrations lean",
+    "target": "Both editions combined <= allocation; grand event only if the BOD pre-approves it in advance"
+   },
+   {
+    "title": "Build the Special Invitees list",
+    "target": "Final list by end of May; shared with all Directors"
+   },
+   {
+    "title": "Visible in the community",
+    "target": "Media or community coverage for every flagship event; >= 10 community events attended"
+   }
+  ],
+  "ideas": [
+   {
+    "title": "Simple celebration format",
+    "desc": "Hall + one artist + snacks + cake, as in H1 2026 (~Rs 19k for 100 people)",
+    "cost": "Low"
+   },
+   {
+    "title": "Press Kit and Photo Bank",
+    "desc": "Ready template per event with quotes, facts and photos",
+    "cost": "Low"
+   },
+   {
+    "title": "Faces of Uptown",
+    "desc": "Monthly member achievement story pitched to media",
+    "cost": "Low"
+   }
+  ],
+  "lines": [
+   {
+    "cat": "H1 edition",
+    "item": "Hall rent",
+    "basis": "fixed",
+    "q": {
+     "m": "fixed",
+     "n": 1
+    },
+    "rate": 5000,
+    "past": "Rs 5,000 school hall (2026)",
+    "tip": null
+   },
+   {
+    "cat": "H1 edition",
+    "item": "Artist / performer",
+    "basis": "fixed",
+    "q": {
+     "m": "fixed",
+     "n": 1
+    },
+    "rate": 5000,
+    "past": "Rs 5,000 (2026)",
+    "tip": null
+   },
+   {
+    "cat": "H1 edition",
+    "item": "Snacks (samosa, laddu, tea)",
+    "basis": "per attendee",
+    "q": {
+     "m": "att",
+     "k": 1.0,
+     "r": null
+    },
+    "rate": 60,
+    "past": "Rs 5,800 for ~100 (2026)",
+    "tip": null
+   },
+   {
+    "cat": "H1 edition",
+    "item": "Cake, cups, water, decor, misc",
+    "basis": "fixed",
+    "q": {
+     "m": "fixed",
+     "n": 1
+    },
+    "rate": 3000,
+    "past": "Rs 4,000 (2026)",
+    "tip": null
+   },
+   {
+    "cat": "H2 edition",
+    "item": "Hall / banquet",
+    "basis": "fixed",
+    "q": {
+     "m": "fixed",
+     "n": 1
+    },
+    "rate": 5000,
+    "past": "Rs 43,000 banquet (2025)",
+    "tip": "Keep to a simple hall unless the BOD approves more"
+   },
+   {
+    "cat": "H2 edition",
+    "item": "Snacks or meal",
+    "basis": "per attendee",
+    "q": {
+     "m": "att",
+     "k": 1.0,
+     "r": null
+    },
+    "rate": 100,
+    "past": "Rs 250/plate dinner for 285 (2025)",
+    "tip": null
+   },
+   {
+    "cat": "H2 edition",
+    "item": "Artist / performer",
+    "basis": "fixed",
+    "q": {
+     "m": "fixed",
+     "n": 1
+    },
+    "rate": 4000,
+    "past": "Rs 27,000 bhajan group (2025)",
+    "tip": null
+   },
+   {
+    "cat": "H2 edition",
+    "item": "Cake, decor, photographer, misc",
+    "basis": "fixed",
+    "q": {
+     "m": "fixed",
+     "n": 1
+    },
+    "rate": 3000,
+    "past": "Rs 3-12k",
+    "tip": null
+   },
+   {
+    "cat": "Annual",
+    "item": "Birthday / anniversary gifts for members",
+    "basis": "fixed",
+    "q": {
+     "m": "fixed",
+     "n": 1
+    },
+    "rate": 16000,
+    "past": "Rs 18,400 (2025-26)",
+    "tip": "Bulk order once; add delivery to the quote"
+   },
+   {
+    "cat": "Initiative",
+    "item": "Small kids / community initiative (e.g. kids talk)",
+    "basis": "fixed",
+    "q": {
+     "m": "fixed",
+     "n": 1
+    },
+    "rate": 2000,
+    "past": "Rs 2,174 (2026)",
+    "tip": null
+   }
+  ],
+  "tasks": [
+   {
+    "task": "BOD approves celebration format and budget",
+    "days": 90,
+    "owner": "Director"
+   },
+   {
+    "task": "Fix hall and artist",
+    "days": 45,
+    "owner": "Chair"
+   },
+   {
+    "task": "Collect birthday / anniversary list from MDR",
+    "days": 30,
+    "owner": "Secretary"
+   },
+   {
+    "task": "Open registration",
+    "days": 21,
+    "owner": "Secretary"
+   },
+   {
+    "task": "Order gifts and cake",
+    "days": 10,
+    "owner": "Chair"
+   },
+   {
+    "task": "Lock headcount; reminder",
+    "days": 3,
+    "owner": "Secretary"
+   },
+   {
+    "task": "EVENT DAY",
+    "days": 0,
+    "owner": "Chair"
+   },
+   {
+    "task": "Report + photos to Digital Connect (48 h)",
+    "days": -2,
+    "owner": "Director"
+   },
+   {
+    "task": "Expense sheet with all bills in one PDF (7 days)",
+    "days": -7,
+    "owner": "Director"
+   },
+   {
+    "task": "Feedback summary and lessons for next year",
+    "days": -14,
+    "owner": "Director"
+   }
+  ],
+  "vendors": [
+   "Hall / venue",
+   "Artist / performer",
+   "Snack caterer",
+   "Gift supplier",
+   "Cake",
+   "Photographer"
+  ],
+  "lessons": [
+   "H2 2025 grand event cost Rs 1.67L (catering 74k, venue 43k, bhajan 27k) against a Rs 57k budget. Decide format and funding before booking.",
+   "H1 2026 ran for Rs 19.4k with 100 attendees, so lean works.",
+   "Gift invoices were spread over the year; one bulk order is easier to budget.",
+   "Plan the repeat of the H1 tasks for H2; this tab uses the H1 date as the anchor."
+  ]
+ },
+ {
+  "id": "joy_of_life",
+  "name": "Joy of Life",
+  "type": "Chapter",
+  "month": "June",
+  "date": "2027-06-13",
+  "sop": 6.5,
+  "rule": null,
+  "showUp": 0.8,
+  "regsPerMember": 1.666666666666667,
+  "guestCharge": 500,
+  "guests": 0,
+  "sponsor": 0,
+  "share": 1,
+  "sponsorAllowed": false,
+  "bylaws": [
+   "6.1 Objective: create awareness among the Maheshwari community about MPF activities.",
+   "6.2 A networking program in association with a Maheshwari organisation.",
+   "6.3 Implement as per the SOP.",
+   "6.4 A chapter-level program of every MPF."
+  ],
+  "objectives": [
+   {
+    "title": "Deliver the bye-law purpose",
+    "target": "Co-host with >= 1 Maheshwari organisation (Sabha, Mahila Mandal or youth wing)"
+   },
+   {
+    "title": "Reach beyond members",
+    "target": ">= 80 non-member community guests; >= 10 membership enquiries passed to MDR"
+   },
+   {
+    "title": "Turn registrations into attendance",
+    "target": "Show-up >= 80% (2026: 71%) with reminders at 7 days and 1 day"
+   },
+   {
+    "title": "Hold the cost",
+    "target": "Net cost <= allocation and <= Rs 500 per attendee (2026: Rs 540)"
+   },
+   {
+    "title": "Tell the story",
+    "target": ">= 3 community stories for Srujan / social media; report in 48 h"
+   }
+  ],
+  "ideas": [
+   {
+    "title": "Experience + Community Sangam",
+    "desc": "Keep an outdoor/seva experience and add a joint session with a Maheshwari organisation",
+    "cost": "Medium"
+   },
+   {
+    "title": "Society Open House",
+    "desc": "Mini program inside a housing society with a partner organisation",
+    "cost": "Low"
+   },
+   {
+    "title": "Kids' Culture Camp",
+    "desc": "One-day workshop on traditions and values for children",
+    "cost": "Low"
+   },
+   {
+    "title": "Community Health Fair",
+    "desc": "Free checks with a community hospital or doctor members",
+    "cost": "Low-Med"
+   }
+  ],
+  "lines": [
+   {
+    "cat": "Food",
+    "item": "Brunch / lunch plates",
+    "basis": "per attendee",
+    "q": {
+     "m": "att",
+     "k": 1.06,
+     "r": "ceil"
+    },
+    "rate": 245,
+    "past": "Rs 243/plate (2026), Rs 265/head (2025)",
+    "tip": "Count volunteers, school staff and helpers in the plate count"
+   },
+   {
+    "cat": "Experience",
+    "item": "Headline activity (trek guide / drum circle / speaker)",
+    "basis": "fixed",
+    "q": {
+     "m": "fixed",
+     "n": 1
+    },
+    "rate": 25000,
+    "past": "Rs 35k djembe (2026); Rs 17k mentalist (2025)",
+    "tip": "Keep advance to <= 30%"
+   },
+   {
+    "cat": "Venue",
+    "item": "Hall / location",
+    "basis": "fixed",
+    "q": {
+     "m": "fixed",
+     "n": 1
+    },
+    "rate": 8000,
+    "past": "Rs 5k school hall (2026); Rs 20k retreat (2025)",
+    "tip": null
+   },
+   {
+    "cat": "Furniture",
+    "item": "Chairs, tables, mandap",
+    "basis": "fixed",
+    "q": {
+     "m": "fixed",
+     "n": 1
+    },
+    "rate": 4500,
+    "past": "Rs 4.5k (2026), Rs 3.9k (2025)",
+    "tip": null
+   },
+   {
+    "cat": "Photography",
+    "item": "Photographer",
+    "basis": "fixed",
+    "q": {
+     "m": "fixed",
+     "n": 1
+    },
+    "rate": 2500,
+    "past": "Rs 2.5k (2026)",
+    "tip": null
+   },
+   {
+    "cat": "Community",
+    "item": "Partner org material, invitations, felicitation",
+    "basis": "fixed",
+    "q": {
+     "m": "fixed",
+     "n": 1
+    },
+    "rate": 6000,
+    "past": "New for 2027-28",
+    "tip": null
+   },
+   {
+    "cat": "Seva",
+    "item": "Seva item (book donation / fodder / saplings)",
+    "basis": "fixed",
+    "q": {
+     "m": "fixed",
+     "n": 1
+    },
+    "rate": 4000,
+    "past": "Rs 2.1k fodder + saplings (2025)",
+    "tip": null
+   },
+   {
+    "cat": "Decor & games",
+    "item": "Decor, selfie point, games, props",
+    "basis": "fixed",
+    "q": {
+     "m": "fixed",
+     "n": 1
+    },
+    "rate": 4000,
+    "past": "Rs 5.4k + 0.6k (2025)",
+    "tip": null
+   },
+   {
+    "cat": "Support",
+    "item": "Cleaning, parking, helpers",
+    "basis": "fixed",
+    "q": {
+     "m": "fixed",
+     "n": 1
+    },
+    "rate": 2000,
+    "past": "Rs 2.3k (2026), Rs 2k (2025)",
+    "tip": null
+   },
+   {
+    "cat": "Misc",
+    "item": "First aid refill, water, stationery",
+    "basis": "fixed",
+    "q": {
+     "m": "fixed",
+     "n": 1
+    },
+    "rate": 1500,
+    "past": "Rs 0.6k-2k",
+    "tip": null
+   }
+  ],
+  "tasks": [
+   {
+    "task": "BOD approves concept, objectives and budget",
+    "days": 120,
+    "owner": "Director"
+   },
+   {
+    "task": "Agree partner organisation and roles in writing",
+    "days": 95,
+    "owner": "Director"
+   },
+   {
+    "task": "Check SOP; request deviation approval if needed",
+    "days": 75,
+    "owner": "Director"
+   },
+   {
+    "task": "Book venue and caterer",
+    "days": 70,
+    "owner": "Chair"
+   },
+   {
+    "task": "Contract headline activity (advance <= 30%)",
+    "days": 60,
+    "owner": "Chair"
+   },
+   {
+    "task": "Open registration (members + community)",
+    "days": 45,
+    "owner": "Secretary"
+   },
+   {
+    "task": "Route / site recce and safety plan",
+    "days": 14,
+    "owner": "Chair"
+   },
+   {
+    "task": "Lock headcount and plate count; reminder #1",
+    "days": 7,
+    "owner": "Secretary"
+   },
+   {
+    "task": "Reminder #2; volunteer briefing",
+    "days": 1,
+    "owner": "Chair"
+   },
+   {
+    "task": "EVENT DAY",
+    "days": 0,
+    "owner": "Chair"
+   },
+   {
+    "task": "Report + photos to Digital Connect (48 h)",
+    "days": -2,
+    "owner": "Director"
+   },
+   {
+    "task": "Expense sheet with all bills in one PDF (7 days)",
+    "days": -7,
+    "owner": "Director"
+   },
+   {
+    "task": "Feedback summary and lessons for next year",
+    "days": -14,
+    "owner": "Director"
+   }
+  ],
+  "vendors": [
+   "Venue / hall",
+   "Caterer",
+   "Headline activity / speaker",
+   "Furniture / mandap",
+   "Photographer",
+   "Partner organisation (MoU)"
+  ],
+  "lessons": [
+   "2026: 308 registered, 220 attended (71%); 255 plates served incl. staff and helpers.",
+   "Food is ~50-55% of cost; one headline experience is ~15-30%.",
+   "Events so far were mostly member-only. The bye-law asks for community awareness through a Maheshwari organisation.",
+   "Advances (Rs 10k caterer, Rs 15k activity) were paid personally; use the Treasurer for advances."
+  ]
+ },
+ {
+  "id": "digital_referral",
+  "name": "Digital & Referral Connect",
+  "type": "Portfolio",
+  "month": "July",
+  "date": "2027-07-11",
+  "sop": 2,
+  "rule": null,
+  "showUp": 0.85,
+  "regsPerMember": 0.6944444444444444,
+  "guestCharge": 500,
+  "guests": 100,
+  "sponsor": 0,
+  "share": 1,
+  "sponsorAllowed": true,
+  "bylaws": [
+   "Digital Connect: keep all members informed about MPF programs and about members' and spouses' professions.",
+   "Publish digital or print newsletters through MPF Link or the website after every program; promote events on social media; update the website.",
+   "Referral Connect: run MPF Referral Connect posting on WhatsApp and add members; arrange at least 1 breakfast meeting of the group in a year.",
+   "Take the lead for MPF Srujan. Every event director sends the report to this director after the event."
+  ],
+  "objectives": [
+   {
+    "title": "Everyone in the referral group",
+    "target": "100% of members added; new members added within 7 days"
+   },
+   {
+    "title": "Regular breakfast meetings",
+    "target": ">= 2 a year (bye-law minimum 1); show-up >= 85%"
+   },
+   {
+    "title": "Referral breakfast pays for itself",
+    "target": "Guest charges cover >= 100% of cost (2026: Rs 64.5k collected vs Rs 55.5k spent)"
+   },
+   {
+    "title": "Every event reported fast",
+    "target": "Report / newsletter within 48 h of every event; content calendar by April"
+   }
+  ],
+  "ideas": [
+   {
+    "title": "Business Showcase Breakfast",
+    "desc": "5 members pitch for 3 minutes, then speed networking",
+    "cost": "Low (guest-funded)"
+   },
+   {
+    "title": "Deal Tracker",
+    "desc": "Simple form to log closed deals from referrals; value reported at AGM",
+    "cost": "Very low"
+   },
+   {
+    "title": "48-Hour Newsletter Template",
+    "desc": "Fixed layout so each event story is ready quickly",
+    "cost": "Very low"
+   }
+  ],
+  "lines": [
+   {
+    "cat": "Referral breakfast",
+    "item": "Banquet hall + breakfast",
+    "basis": "per attendee",
+    "q": {
+     "m": "att",
+     "k": 1.1,
+     "r": "ceil"
+    },
+    "rate": 250,
+    "past": "Rs 250/head, min bill applies (2026: 140 x 250 = Rs 35k)",
+    "tip": "Check the venue minimum-bill clause"
+   },
+   {
+    "cat": "Referral breakfast",
+    "item": "Stationery, badges, folders, prints",
+    "basis": "fixed",
+    "q": {
+     "m": "fixed",
+     "n": 1
+    },
+    "rate": 6000,
+    "past": "Rs 6.8k (2026)",
+    "tip": null
+   },
+   {
+    "cat": "Referral breakfast",
+    "item": "Tea, water, fruit, biscuits",
+    "basis": "fixed",
+    "q": {
+     "m": "fixed",
+     "n": 1
+    },
+    "rate": 7500,
+    "past": "Rs 7.8k (2026)",
+    "tip": null
+   },
+   {
+    "cat": "Referral breakfast",
+    "item": "Projector rent + porter",
+    "basis": "fixed",
+    "q": {
+     "m": "fixed",
+     "n": 1
+    },
+    "rate": 1300,
+    "past": "Rs 1.3k (2026)",
+    "tip": null
+   },
+   {
+    "cat": "Referral breakfast",
+    "item": "Cookies / small gifts",
+    "basis": "fixed",
+    "q": {
+     "m": "fixed",
+     "n": 1
+    },
+    "rate": 2700,
+    "past": "Rs 2.7k (2026)",
+    "tip": null
+   },
+   {
+    "cat": "Digital",
+    "item": "Design tool subscription",
+    "basis": "fixed",
+    "q": {
+     "m": "fixed",
+     "n": 1
+    },
+    "rate": 4000,
+    "past": "Rs 4,000/yr (2025-26)",
+    "tip": null
+   },
+   {
+    "cat": "Digital",
+    "item": "Reel / content team expenses",
+    "basis": "fixed",
+    "q": {
+     "m": "fixed",
+     "n": 1
+    },
+    "rate": 2500,
+    "past": "Rs 2,500 (2025-26)",
+    "tip": null
+   }
+  ],
+  "tasks": [
+   {
+    "task": "BOD approves plan, guest charge and budget",
+    "days": 75,
+    "owner": "Director"
+   },
+   {
+    "task": "Content calendar for the year ready",
+    "days": 60,
+    "owner": "Director (Digital)"
+   },
+   {
+    "task": "Book venue; confirm min-bill terms",
+    "days": 50,
+    "owner": "Chair"
+   },
+   {
+    "task": "Open registration with guest charge link",
+    "days": 35,
+    "owner": "Secretary"
+   },
+   {
+    "task": "Print badges / folders",
+    "days": 10,
+    "owner": "Chair"
+   },
+   {
+    "task": "Lock headcount",
+    "days": 5,
+    "owner": "Secretary"
+   },
+   {
+    "task": "EVENT DAY",
+    "days": 0,
+    "owner": "Chair"
+   },
+   {
+    "task": "Report + photos to Digital Connect (48 h)",
+    "days": -2,
+    "owner": "Director"
+   },
+   {
+    "task": "Expense sheet with all bills in one PDF (7 days)",
+    "days": -7,
+    "owner": "Director"
+   },
+   {
+    "task": "Feedback summary and lessons for next year",
+    "days": -14,
+    "owner": "Director"
+   }
+  ],
+  "vendors": [
+   "Banquet hall",
+   "Stationery / printer",
+   "Photographer",
+   "Design / video volunteer team"
+  ],
+  "lessons": [
+   "2026 breakfast: 121 registered, 103 attended, Rs 55.5k spent, Rs 64.5k guest charges collected. Net cost to the chapter was nil.",
+   "Digital spend was only Rs 6.5k in 2025-26; the value is in discipline (48-hour reports), not money.",
+   "The venue had a minimum bill; headcount below it still costs the minimum."
+  ]
+ },
+ {
+  "id": "mahesh_gaurav",
+  "name": "Mahesh Gaurav",
+  "type": "Common event",
+  "month": "August",
+  "date": "2027-08-08",
+  "sop": 3.5,
+  "rule": {
+   "perMember": true
+  },
+  "showUp": 0.8,
+  "regsPerMember": 1.111111111111111,
+  "guestCharge": 500,
+  "guests": 0,
+  "sponsor": 0,
+  "share": 1,
+  "sponsorAllowed": false,
+  "bylaws": [
+   "8.1 Recognise social contribution and award a Lifetime Achievement Award to a senior gentleman and lady of the Maheshwari community in Maharashtra.",
+   "8.3 Implement as per the SOP.",
+   "8.4 A joint program of all MPFs, led by one chapter in the Zone on rotation."
+  ],
+  "objectives": [
+   {
+    "title": "Support the lead chapter",
+    "target": ">= 10 Uptown volunteers on the day (if not leading)"
+   },
+   {
+    "title": "Build a nomination pipeline",
+    "target": ">= 10 verified nominations from Uptown members"
+   },
+   {
+    "title": "Dignified ceremony per SOP",
+    "target": "Run-sheet timed; awardee stories researched and verified"
+   },
+   {
+    "title": "Contribution within plan",
+    "target": "Uptown contribution = Rs 500 x members, paid on time; no extra ask from members"
+   }
+  ],
+  "ideas": [
+   {
+    "title": "Awardee Documentary",
+    "desc": "3-minute film per awardee screened at the ceremony",
+    "cost": "Medium"
+   },
+   {
+    "title": "Youth Usher Corps",
+    "desc": "Youth chapter members host and escort guests",
+    "cost": "Low"
+   },
+   {
+    "title": "Nomination Roadshow",
+    "desc": "Short video campaign to collect nominations",
+    "cost": "Very low"
+   }
+  ],
+  "lines": [
+   {
+    "cat": "Contribution",
+    "item": "Chapter contribution to the common event",
+    "basis": "per member",
+    "q": {
+     "m": "members",
+     "k": 1
+    },
+    "rate": "cpm",
+    "past": "Uptown cost Rs 12k in 2025-26 (joint event); new basis ~Rs 500 per member",
+    "tip": "Paid to the lead chapter; confirm amount, date and account early"
+   },
+   {
+    "cat": "Optional",
+    "item": "Local volunteer badges, invitations, photo support",
+    "basis": "fixed",
+    "q": {
+     "m": "fixed",
+     "n": 0
+    },
+    "rate": 10000,
+    "past": null,
+    "tip": "Qty 0 = covered inside the contribution; set 1 only if the BOD funds it separately"
+   },
+   {
+    "cat": "If Uptown leads",
+    "item": "Venue and stage",
+    "basis": "fixed",
+    "q": {
+     "m": "fixed",
+     "n": 0
+    },
+    "rate": 0,
+    "past": "Not Uptown-led in 2025",
+    "tip": "All chapters' contributions fund the lead chapter; enter quotes here"
+   },
+   {
+    "cat": "If Uptown leads",
+    "item": "Awardee keepsakes, souvenir and films",
+    "basis": "fixed",
+    "q": {
+     "m": "fixed",
+     "n": 0
+    },
+    "rate": 0,
+    "past": null,
+    "tip": null
+   }
+  ],
+  "tasks": [
+   {
+    "task": "Confirm lead chapter and Uptown role",
+    "days": 100,
+    "owner": "Director"
+   },
+   {
+    "task": "BOD approves share and volunteer plan",
+    "days": 90,
+    "owner": "Director"
+   },
+   {
+    "task": "Start nominations",
+    "days": 75,
+    "owner": "Director"
+   },
+   {
+    "task": "Volunteer roster ready",
+    "days": 30,
+    "owner": "Chair"
+   },
+   {
+    "task": "Confirm special invitee list with PRIB",
+    "days": 21,
+    "owner": "Director (PRIB)"
+   },
+   {
+    "task": "EVENT DAY",
+    "days": 0,
+    "owner": "Chair"
+   },
+   {
+    "task": "Report + photos to Digital Connect (48 h)",
+    "days": -2,
+    "owner": "Director"
+   },
+   {
+    "task": "Expense sheet with all bills in one PDF (7 days)",
+    "days": -7,
+    "owner": "Director"
+   },
+   {
+    "task": "Feedback summary and lessons for next year",
+    "days": -14,
+    "owner": "Director"
+   }
+  ],
+  "vendors": [
+   "Lead chapter coordinator",
+   "Photographer / videographer",
+   "Printer"
+  ],
+  "lessons": [
+   "2025-26: jointly run with all chapters and MFCT; Uptown spend only Rs 12.1k against Rs 43k budget.",
+   "Budget now follows the common-event rule: Rs 500 per member. Confirm the amount with the lead chapter."
+  ]
+ },
+ {
+  "id": "samvid",
+  "name": "SAMVID (Zone 3 Conclave)",
+  "type": "Zonal event",
+  "month": "September",
+  "date": "2027-09-12",
+  "sop": 5,
+  "rule": null,
+  "showUp": 0.8,
+  "regsPerMember": 1.222222222222222,
+  "guestCharge": 500,
+  "guests": 0,
+  "sponsor": 40000,
+  "share": 0.33,
+  "sponsorAllowed": true,
+  "bylaws": [
+   "9.1 Objective: give directions for better professional and family life.",
+   "9.3 Arranged with State or National level Maheshwari or other organisations, but open to all.",
+   "9.4 Implement as per the SOP.",
+   "9.5 A zone-level program, conducted jointly by the chapters of a zone, in collaboration with educational or business institutions."
+  ],
+  "objectives": [
+   {
+    "title": "Draw the zone",
+    "target": ">= 300 professionals across Zone 3 (2025 meal count ~150-200)"
+   },
+   {
+    "title": "Sponsors carry the event",
+    "target": "Sponsors >= 50% of total cost"
+   },
+   {
+    "title": "Quality content",
+    "target": "8-10 speakers across 3 tracks; agenda published 60 days before; speaker rating >= 4/5"
+   },
+   {
+    "title": "Keep Uptown share small",
+    "target": "Uptown net share <= allocation (2025: Rs 27.5k each across 3 chapters)"
+   }
+  ],
+  "ideas": [
+   {
+    "title": "Meet the Mentor Zone",
+    "desc": "15-minute one-to-one slots linked to MES",
+    "cost": "Low"
+   },
+   {
+    "title": "Masterclass Rooms",
+    "desc": "Parallel 45-minute sessions on tax, legal, digital marketing",
+    "cost": "Low"
+   },
+   {
+    "title": "Startup Pitch Corner",
+    "desc": "Founders pitch to a panel of member investors",
+    "cost": "Low"
+   }
+  ],
+  "lines": [
+   {
+    "cat": "Food",
+    "item": "Breakfast + lunch",
+    "basis": "per attendee",
+    "q": {
+     "m": "att",
+     "k": 1.0,
+     "r": null
+    },
+    "rate": 400,
+    "past": "Rs 150 breakfast + Rs 250 lunch (2025): Rs 60,000",
+    "tip": "Biggest line; lock headcount"
+   },
+   {
+    "cat": "Media",
+    "item": "Photographer + videographer (shoot + edit)",
+    "basis": "fixed",
+    "q": {
+     "m": "fixed",
+     "n": 1
+    },
+    "rate": 10000,
+    "past": "Rs 3k + 7k (2025)",
+    "tip": null
+   },
+   {
+    "cat": "Printing",
+    "item": "Flex, ID holders, notepads, folders",
+    "basis": "fixed",
+    "q": {
+     "m": "fixed",
+     "n": 1
+    },
+    "rate": 4500,
+    "past": "Rs 4.3k (2025)",
+    "tip": null
+   },
+   {
+    "cat": "Gifts",
+    "item": "Mementos",
+    "basis": "fixed",
+    "q": {
+     "m": "fixed",
+     "n": 1
+    },
+    "rate": 4000,
+    "past": "Rs 3.8k (2025)",
+    "tip": null
+   },
+   {
+    "cat": "Kids",
+    "item": "Kids snacks and drawing material",
+    "basis": "fixed",
+    "q": {
+     "m": "fixed",
+     "n": 1
+    },
+    "rate": 2500,
+    "past": "Rs 2.5k (2025)",
+    "tip": null
+   },
+   {
+    "cat": "Speakers",
+    "item": "Speaker hospitality / honorarium",
+    "basis": "fixed",
+    "q": {
+     "m": "fixed",
+     "n": 1
+    },
+    "rate": 3000,
+    "past": "Rs 1k (2025)",
+    "tip": null
+   },
+   {
+    "cat": "Misc",
+    "item": "Porter, stationery, other",
+    "basis": "fixed",
+    "q": {
+     "m": "fixed",
+     "n": 1
+    },
+    "rate": 2000,
+    "past": "Rs 1.7k (2025)",
+    "tip": null
+   }
+  ],
+  "tasks": [
+   {
+    "task": "Confirm lead chapter, theme and venue (college / institution)",
+    "days": 150,
+    "owner": "Director"
+   },
+   {
+    "task": "BOD approves share and sponsor plan",
+    "days": 120,
+    "owner": "Director"
+   },
+   {
+    "task": "Publish agenda and speaker list",
+    "days": 60,
+    "owner": "Director"
+   },
+   {
+    "task": "Sponsor commitments closed",
+    "days": 45,
+    "owner": "Director (with Referral/PRIB)"
+   },
+   {
+    "task": "Open registrations",
+    "days": 40,
+    "owner": "Secretary"
+   },
+   {
+    "task": "Lock headcount",
+    "days": 7,
+    "owner": "Secretary"
+   },
+   {
+    "task": "EVENT DAY",
+    "days": 0,
+    "owner": "Chair"
+   },
+   {
+    "task": "Report + photos to Digital Connect (48 h)",
+    "days": -2,
+    "owner": "Director"
+   },
+   {
+    "task": "Expense sheet with all bills in one PDF (7 days)",
+    "days": -7,
+    "owner": "Director"
+   },
+   {
+    "task": "Feedback summary and lessons for next year",
+    "days": -14,
+    "owner": "Director"
+   }
+  ],
+  "vendors": [
+   "Institution partner (venue)",
+   "Caterer",
+   "Photographer / videographer",
+   "Printer",
+   "Speakers"
+  ],
+  "lessons": [
+   "2025: total cost Rs 82,630 shared three ways (Rs 27.5k each); food was Rs 60k of it.",
+   "The venue was an institutional partner, so there was no hall charge.",
+   "Set the Uptown share % in Event inputs (default 33%)."
+  ]
+ },
+ {
+  "id": "gift_of_education",
+  "name": "Gift of Education",
+  "type": "Zonal event",
+  "month": "October",
+  "date": "2027-10-17",
+  "sop": 0,
+  "rule": null,
+  "showUp": 0.85,
+  "regsPerMember": 1.388888888888889,
+  "guestCharge": 500,
+  "guests": 0,
+  "sponsor": 0,
+  "share": 1,
+  "sponsorAllowed": false,
+  "bylaws": [
+   "10.1 Objective: raise funds for meritorious students from financially challenged backgrounds for their professional education.",
+   "10.3 Conducted in June or July, or as convenient for the chapter.",
+   "10.4 A zonal-level program so chapters build synergy.",
+   "10.6 The Director coordinates with the MFCT Trustee, the Executive Additional Governor for GOE and the MFCT Trustee Treasurer."
+  ],
+  "objectives": [
+   {
+    "title": "Raise the zone target",
+    "target": "Zone target Rs [X] and Uptown share Rs [Y] set by August"
+   },
+   {
+    "title": "Reach every family",
+    "target": "Pledge ask sent to every member family; >= [60%] give"
+   },
+   {
+    "title": "Compliance",
+    "target": "80G receipts for 100% of donors; donors thanked within 30 days"
+   },
+   {
+    "title": "Tell the impact",
+    "target": ">= 5 beneficiary stories; post-event update on each student"
+   }
+  ],
+  "ideas": [
+   {
+    "title": "Member Pledge Wall",
+    "desc": "A progress thermometer and pledge wall at the venue",
+    "cost": "Very low"
+   },
+   {
+    "title": "Birthday and Anniversary Giving",
+    "desc": "Members give in the name of family occasions through a simple link",
+    "cost": "Very low"
+   },
+   {
+    "title": "Where Your Money Went",
+    "desc": "Post-event update on each student's progress",
+    "cost": "Very low"
+   }
+  ],
+  "lines": [
+   {
+    "cat": "Venue",
+    "item": "Venue",
+    "basis": "fixed",
+    "q": {
+     "m": "fixed",
+     "n": 1
+    },
+    "rate": 0,
+    "past": "No chapter budget in 2025-26",
+    "tip": "Zonal event; enter quotes if Uptown must pay"
+   },
+   {
+    "cat": "Program",
+    "item": "Concert / entertainment",
+    "basis": "fixed",
+    "q": {
+     "m": "fixed",
+     "n": 1
+    },
+    "rate": 0,
+    "past": "Zonal event",
+    "tip": null
+   },
+   {
+    "cat": "Food",
+    "item": "Refreshments",
+    "basis": "per attendee",
+    "q": {
+     "m": "att",
+     "k": 1.0,
+     "r": null
+    },
+    "rate": 0,
+    "past": null,
+    "tip": null
+   },
+   {
+    "cat": "Printing",
+    "item": "Pledge cards, flex, receipts",
+    "basis": "fixed",
+    "q": {
+     "m": "fixed",
+     "n": 1
+    },
+    "rate": 0,
+    "past": null,
+    "tip": null
+   },
+   {
+    "cat": "Media",
+    "item": "Photo / video",
+    "basis": "fixed",
+    "q": {
+     "m": "fixed",
+     "n": 1
+    },
+    "rate": 0,
+    "past": null,
+    "tip": null
+   }
+  ],
+  "tasks": [
+   {
+    "task": "Confirm lead chapter and zone fundraising target",
+    "days": 150,
+    "owner": "Director"
+   },
+   {
+    "task": "BOD approves Uptown pledge share",
+    "days": 120,
+    "owner": "Director"
+   },
+   {
+    "task": "Student applications via PRIB networks (>= 20)",
+    "days": 90,
+    "owner": "Director (PRIB)"
+   },
+   {
+    "task": "Verify student information; selection process",
+    "days": 60,
+    "owner": "Director"
+   },
+   {
+    "task": "Pledge campaign to all families",
+    "days": 45,
+    "owner": "Director"
+   },
+   {
+    "task": "80G receipt process ready",
+    "days": 30,
+    "owner": "Treasurer"
+   },
+   {
+    "task": "EVENT DAY",
+    "days": 0,
+    "owner": "Chair"
+   },
+   {
+    "task": "Report + photos to Digital Connect (48 h)",
+    "days": -2,
+    "owner": "Director"
+   },
+   {
+    "task": "Expense sheet with all bills in one PDF (7 days)",
+    "days": -7,
+    "owner": "Director"
+   },
+   {
+    "task": "Feedback summary and lessons for next year",
+    "days": -14,
+    "owner": "Director"
+   }
+  ],
+  "vendors": [
+   "Lead chapter coordinator",
+   "Venue",
+   "Photographer"
+  ],
+  "lessons": [
+   "Raised through donations; no chapter allocation in 2025-26 or 2026-27. Sponsorship is not permitted for this event, so confirm who pays any event cost with the zone.",
+   "Success is measured in funds raised and 80G compliance, not event cost. Agree a funding source for any event cost with the Treasurer beforehand."
+  ]
+ },
+ {
+  "id": "diwali_milan",
+  "name": "Diwali Milan",
+  "type": "Chapter",
+  "month": "Oct-Nov",
+  "date": "2027-10-10",
+  "sop": 15,
+  "rule": null,
+  "showUp": 0.85,
+  "regsPerMember": 1.833333333333333,
+  "guestCharge": 500,
+  "guests": 0,
+  "sponsor": 0,
+  "share": 1,
+  "sponsorAllowed": false,
+  "bylaws": [
+   "11.1 Objective: increase family bonding within MPF members.",
+   "11.2 Traditional cultural programs with a contemporary outlook.",
+   "11.3 The chapter can implement with an innovative theme.",
+   "11.4 Held around Diwali.",
+   "11.5 An individual program of every MPF."
+  ],
+  "objectives": [
+   {
+    "title": "Reach the families",
+    "target": ">= 70% of member households; headcount recorded"
+   },
+   {
+    "title": "Control the venue line",
+    "target": "Venue + food package <= 55% of cost"
+   },
+   {
+    "title": "Fix the per-head cost",
+    "target": "Venue + food package price per head agreed in writing; cost per attendee tracked against allocation"
+   },
+   {
+    "title": "Smooth experience",
+    "target": "Food queue <= 15 minutes; feedback >= 4.5/5; 50+ photos shared in 48 h"
+   },
+   {
+    "title": "Add a giving element",
+    "target": "Diwali Daan: collect items for a cause at entry"
+   }
+  ],
+  "ideas": [
+   {
+    "title": "Family Talent Showcase",
+    "desc": "Open stage for songs, dance, magic by member families",
+    "cost": "Low"
+   },
+   {
+    "title": "Diwali Daan",
+    "desc": "Collect clothes, books or sweets for a cause at the entrance",
+    "cost": "Very low"
+   },
+   {
+    "title": "Diya and Dhol",
+    "desc": "Dandiya, rangoli and a live folk act",
+    "cost": "Medium"
+   },
+   {
+    "title": "Retro Diwali",
+    "desc": "80s/90s nostalgia with old-style games and songs",
+    "cost": "Low"
+   }
+  ],
+  "lines": [
+   {
+    "cat": "Venue & food",
+    "item": "Venue + food package",
+    "basis": "per attendee",
+    "q": {
+     "m": "att",
+     "k": 1.0,
+     "r": null
+    },
+    "rate": 600,
+    "past": "Rs 1.9L venue (2025); earlier year Rs 35k venue + Rs 1.8L caterer",
+    "tip": "Get a per-head package in writing; headcount unknown in files, confirm assumption"
+   },
+   {
+    "cat": "Decoration",
+    "item": "Entrance, stage, selfie points, kaman/jhalar",
+    "basis": "fixed",
+    "q": {
+     "m": "fixed",
+     "n": 1
+    },
+    "rate": 60000,
+    "past": "Rs 84.5k (2025); Rs 35k+5k (earlier)",
+    "tip": "Reuse items from earlier years"
+   },
+   {
+    "cat": "Gifts",
+    "item": "Return gifts",
+    "basis": "per attendee",
+    "q": {
+     "m": "att",
+     "k": 1.0,
+     "r": null
+    },
+    "rate": 60,
+    "past": "Rs 18.2k (2025)",
+    "tip": null
+   },
+   {
+    "cat": "Entertainment",
+    "item": "Dhol / live act",
+    "basis": "fixed",
+    "q": {
+     "m": "fixed",
+     "n": 1
+    },
+    "rate": 10000,
+    "past": "Rs 10.1k Punjabi dhol (2025)",
+    "tip": null
+   },
+   {
+    "cat": "Media",
+    "item": "Videography",
+    "basis": "fixed",
+    "q": {
+     "m": "fixed",
+     "n": 1
+    },
+    "rate": 10000,
+    "past": "Rs 10k (2025)",
+    "tip": null
+   },
+   {
+    "cat": "Media",
+    "item": "Photography",
+    "basis": "fixed",
+    "q": {
+     "m": "fixed",
+     "n": 1
+    },
+    "rate": 2000,
+    "past": "Rs 2k",
+    "tip": null
+   },
+   {
+    "cat": "Prasad",
+    "item": "Dry fruits / sweets",
+    "basis": "fixed",
+    "q": {
+     "m": "fixed",
+     "n": 1
+    },
+    "rate": 9000,
+    "past": "Rs 9.6k (2025)",
+    "tip": null
+   },
+   {
+    "cat": "Decoration",
+    "item": "Rangoli",
+    "basis": "fixed",
+    "q": {
+     "m": "fixed",
+     "n": 1
+    },
+    "rate": 8000,
+    "past": "Rs 9k (2025), Rs 1.3k (earlier)",
+    "tip": null
+   },
+   {
+    "cat": "Props",
+    "item": "Firecrackers / props",
+    "basis": "fixed",
+    "q": {
+     "m": "fixed",
+     "n": 1
+    },
+    "rate": 5000,
+    "past": "Rs 5.2k (2025)",
+    "tip": null
+   },
+   {
+    "cat": "Printing",
+    "item": "Invitation, badges, print",
+    "basis": "fixed",
+    "q": {
+     "m": "fixed",
+     "n": 1
+    },
+    "rate": 5000,
+    "past": "Rs 4.9k (2025)",
+    "tip": null
+   },
+   {
+    "cat": "Misc",
+    "item": "Labour, toran, other",
+    "basis": "fixed",
+    "q": {
+     "m": "fixed",
+     "n": 1
+    },
+    "rate": 6000,
+    "past": "Rs 6k (2025)",
+    "tip": null
+   }
+  ],
+  "tasks": [
+   {
+    "task": "BOD approves theme, objectives and budget",
+    "days": 150,
+    "owner": "Director"
+   },
+   {
+    "task": "Announce theme (Aug); shortlist 3 venues",
+    "days": 120,
+    "owner": "Director"
+   },
+   {
+    "task": "Sign venue contract with per-head price",
+    "days": 100,
+    "owner": "Director"
+   },
+   {
+    "task": "Check SOP; request deviation approval if needed",
+    "days": 75,
+    "owner": "Director"
+   },
+   {
+    "task": "Open registration",
+    "days": 45,
+    "owner": "Secretary"
+   },
+   {
+    "task": "Collect family performers list",
+    "days": 30,
+    "owner": "Chair"
+   },
+   {
+    "task": "Lock headcount; final payment",
+    "days": 7,
+    "owner": "Secretary"
+   },
+   {
+    "task": "Reminder; run-sheet; decor setup plan",
+    "days": 2,
+    "owner": "Chair"
+   },
+   {
+    "task": "EVENT DAY",
+    "days": 0,
+    "owner": "Chair"
+   },
+   {
+    "task": "Report + photos to Digital Connect (48 h)",
+    "days": -2,
+    "owner": "Director"
+   },
+   {
+    "task": "Expense sheet with all bills in one PDF (7 days)",
+    "days": -7,
+    "owner": "Director"
+   },
+   {
+    "task": "Feedback summary and lessons for next year",
+    "days": -14,
+    "owner": "Director"
+   }
+  ],
+  "vendors": [
+   "Venue / banquet",
+   "Decorator",
+   "Entertainment (dhol / act)",
+   "Videographer",
+   "Photographer",
+   "Gift supplier",
+   "Printer"
+  ],
+  "lessons": [
+   "Venue was Rs 1.9L of about Rs 3.3L (2025). Decoration was Rs 84.5k.",
+   "Headcount is not recorded in the files. Record it this time so per-head costs can be set.",
+   "2025 category items add to Rs 3.50L against Rs 3.30L reported; keep a clean ledger."
+  ]
+ },
+ {
+  "id": "bop_sports",
+  "name": "Battle of Professionals (BCL + Sports)",
+  "type": "Chapter",
+  "month": "December",
+  "date": "2027-12-12",
+  "sop": 10,
+  "rule": null,
+  "showUp": 0.9,
+  "regsPerMember": 1.055555555555556,
+  "guestCharge": 14000,
+  "guests": 14,
+  "sponsor": 257000,
+  "share": 1,
+  "sponsorAllowed": true,
+  "bylaws": [
+   "13.1 Objective: develop sportsman spirit within MPF members.",
+   "13.2 Felicitate a sportsperson of the community.",
+   "13.3 Arrange sports or games for members as per the SOP; the primary sport is Box Cricket League (BCL).",
+   "13.4 Plan as an internal chapter-level BCL tournament.",
+   "13.5 Abide by the SOPs and gradually work on improving areas of concern."
+  ],
+  "objectives": [
+   {
+    "title": "Sponsors fund the tournament",
+    "target": "Sponsors + inter-chapter contributions >= 40% of BCL gross cost (2025: sponsors 215k of 563k = 38%)"
+   },
+   {
+    "title": "Grow participation",
+    "target": "+25% over last year; >= 3 non-cricket sports; >= 30% women / youth / seniors"
+   },
+   {
+    "title": "Run it safely and fairly",
+    "target": "First aid, referees, published rulebook; no unresolved disputes"
+   },
+   {
+    "title": "Hold the net cost",
+    "target": "Net cost to chapter <= allocation (2025-26: Rs 1.97L vs Rs 1.51L budget)"
+   }
+  ],
+  "ideas": [
+   {
+    "title": "Uptown Premier League",
+    "desc": "IPL-style team names, jerseys, owners and an auction night",
+    "cost": "Medium (sponsor-funded)"
+   },
+   {
+    "title": "Non-Cricket Corner",
+    "desc": "Carrom, chess, table tennis, pickleball",
+    "cost": "Low"
+   },
+   {
+    "title": "Spouse and Kids Leagues",
+    "desc": "Mixed teams and mini-cricket",
+    "cost": "Low"
+   },
+   {
+    "title": "Fantasy League",
+    "desc": "A simple fantasy game for members watching",
+    "cost": "Very low"
+   }
+  ],
+  "lines": [
+   {
+    "cat": "BCL",
+    "item": "Catering (2 days)",
+    "basis": "per attendee",
+    "q": {
+     "m": "att",
+     "k": 1.0,
+     "r": null
+    },
+    "rate": 1400,
+    "past": "Rs 2.64L (2025)",
+    "tip": "Biggest line; target set ~7% below 2025. Fix per-head and number of meals"
+   },
+   {
+    "cat": "BCL",
+    "item": "Ground booking",
+    "basis": "fixed",
+    "q": {
+     "m": "fixed",
+     "n": 1
+    },
+    "rate": 45000,
+    "past": "Rs 45k (2025)",
+    "tip": null
+   },
+   {
+    "cat": "BCL",
+    "item": "Ground setup / bichayat",
+    "basis": "fixed",
+    "q": {
+     "m": "fixed",
+     "n": 1
+    },
+    "rate": 50000,
+    "past": "Rs 93k (2025)",
+    "tip": "Target well below 2025: negotiate and reuse equipment"
+   },
+   {
+    "cat": "BCL",
+    "item": "T-shirts",
+    "basis": "per attendee",
+    "q": {
+     "m": "att",
+     "k": 1.0,
+     "r": null
+    },
+    "rate": 340,
+    "past": "Rs 57.4k (2025)",
+    "tip": "Sponsor logo on shirts"
+   },
+   {
+    "cat": "BCL",
+    "item": "Umpires",
+    "basis": "fixed",
+    "q": {
+     "m": "fixed",
+     "n": 1
+    },
+    "rate": 42000,
+    "past": "Rs 42k (2025)",
+    "tip": null
+   },
+   {
+    "cat": "BCL",
+    "item": "Trophies, medals, balls",
+    "basis": "fixed",
+    "q": {
+     "m": "fixed",
+     "n": 1
+    },
+    "rate": 37000,
+    "past": "Rs 32k + 5k (2025)",
+    "tip": null
+   },
+   {
+    "cat": "BCL",
+    "item": "Photographer / banners / misc",
+    "basis": "fixed",
+    "q": {
+     "m": "fixed",
+     "n": 1
+    },
+    "rate": 18000,
+    "past": "Rs 24k (2025)",
+    "tip": null
+   },
+   {
+    "cat": "Auction night",
+    "item": "Hall + food",
+    "basis": "fixed",
+    "q": {
+     "m": "fixed",
+     "n": 1
+    },
+    "rate": 40000,
+    "past": "Rs 55k (2025)",
+    "tip": "Target below 2025"
+   },
+   {
+    "cat": "Auction night",
+    "item": "Owners / sponsors gifts, AV, props, snacks",
+    "basis": "fixed",
+    "q": {
+     "m": "fixed",
+     "n": 1
+    },
+    "rate": 24000,
+    "past": "Rs 26.8k (2025)",
+    "tip": null
+   },
+   {
+    "cat": "Other sports",
+    "item": "Ground, trophies, equipment, referees, food",
+    "basis": "fixed",
+    "q": {
+     "m": "fixed",
+     "n": 1
+    },
+    "rate": 60000,
+    "past": "Rs 81k (2025)",
+    "tip": "Target below 2025; players contributed Rs 14.9k"
+   }
+  ],
+  "tasks": [
+   {
+    "task": "BOD approves format, teams and budget",
+    "days": 150,
+    "owner": "Director"
+   },
+   {
+    "task": "Sponsor pitch deck ready",
+    "days": 120,
+    "owner": "Director"
+   },
+   {
+    "task": "Sponsors confirmed (title + co-sponsors)",
+    "days": 75,
+    "owner": "Director (with Referral/PRIB)"
+   },
+   {
+    "task": "Ground booked; rulebook published",
+    "days": 70,
+    "owner": "Chair"
+   },
+   {
+    "task": "Team registrations and fees collected",
+    "days": 45,
+    "owner": "Secretary"
+   },
+   {
+    "task": "Auction night",
+    "days": 30,
+    "owner": "Chair"
+   },
+   {
+    "task": "Safety plan, referees, first aid",
+    "days": 14,
+    "owner": "Chair"
+   },
+   {
+    "task": "Lock catering count",
+    "days": 7,
+    "owner": "Chair"
+   },
+   {
+    "task": "EVENT DAY",
+    "days": 0,
+    "owner": "Chair"
+   },
+   {
+    "task": "Report + photos to Digital Connect (48 h)",
+    "days": -2,
+    "owner": "Director"
+   },
+   {
+    "task": "Expense sheet with all bills in one PDF (7 days)",
+    "days": -7,
+    "owner": "Director"
+   },
+   {
+    "task": "Feedback summary and lessons for next year",
+    "days": -14,
+    "owner": "Director"
+   }
+  ],
+  "vendors": [
+   "Ground / venue",
+   "Caterer",
+   "Umpires / referees",
+   "T-shirt / jersey printer",
+   "Trophy supplier",
+   "Auction hall",
+   "Photographer"
+  ],
+  "lessons": [
+   "2025: BCL cost Rs 5.63L, Auction Rs 81.8k, Other sports Rs 81.3k; net to the chapter was Rs 1.97L.",
+   "Sponsors listed were Rs 2.15L; team fees were Rs 13-15k each.",
+   "Enter sponsor value and team fees (paying guests) in Event inputs to match signed commitments."
+  ]
+ },
+ {
+  "id": "picnic",
+  "name": "Picnic",
+  "type": "Chapter",
+  "month": "January",
+  "date": "2028-01-09",
+  "sop": 20,
+  "rule": null,
+  "showUp": 0.85,
+  "regsPerMember": 1.555555555555556,
+  "guestCharge": 500,
+  "guests": 0,
+  "sponsor": 0,
+  "share": 1,
+  "sponsorAllowed": false,
+  "bylaws": [
+   "12.1 Objective: develop team bonding with MPF families.",
+   "12.2 The chapter has flexibility to implement.",
+   "12.3 May be clubbed with the AGM.",
+   "12.4 An individual program of every MPF."
+  ],
+  "objectives": [
+   {
+    "title": "Stay within budget",
+    "target": "Net cost <= 110% of approved; BOD signs the venue contract before booking"
+   },
+   {
+    "title": "Control the biggest line",
+    "target": "Venue + stay + food <= 75% of budget, priced per head in writing with a damage-deposit clause"
+   },
+   {
+    "title": "Know who came",
+    "target": ">= 60% of households register; headcount and cost per head reported"
+   },
+   {
+    "title": "Guest charges where allowed",
+    "target": "Non-member guests pay a guest charge; no sponsorship for this event; no extra burden on members"
+   },
+   {
+    "title": "Safe and shared",
+    "target": "Written safety plan; feedback >= 4/5; photo story in 48 h"
+   }
+  ],
+  "ideas": [
+   {
+    "title": "Day picnic: Three-Generation Games / Uptown Olympics",
+    "desc": "One day, family colour teams, kids zone",
+    "cost": "Lowest"
+   },
+   {
+    "title": "Overnight resort: Glamping or Adventure + Wellness",
+    "desc": "Two days with a bonfire and activities",
+    "cost": "Highest"
+   },
+   {
+    "title": "Fort and Heritage Trail",
+    "desc": "Guided walk, storyteller, family quiz",
+    "cost": "Low"
+   },
+   {
+    "title": "Treasure Hunt",
+    "desc": "Teams solve clues around the venue",
+    "cost": "Low"
+   }
+  ],
+  "lines": [
+   {
+    "cat": "Venue",
+    "item": "Venue + stay + food package",
+    "basis": "per attendee",
+    "q": {
+     "m": "att",
+     "k": 1.0,
+     "r": null
+    },
+    "rate": 1300,
+    "past": "Rs 6.6L resort (2025-26), 88% of cost",
+    "tip": "Per-head price, deposit and damage clause in the contract"
+   },
+   {
+    "cat": "Activities",
+    "item": "Headline act / entertainment",
+    "basis": "fixed",
+    "q": {
+     "m": "fixed",
+     "n": 1
+    },
+    "rate": 25000,
+    "past": "Rs 25k Sufi night (2025-26)",
+    "tip": null
+   },
+   {
+    "cat": "Activities",
+    "item": "Games, props, kids zone",
+    "basis": "fixed",
+    "q": {
+     "m": "fixed",
+     "n": 1
+    },
+    "rate": 20000,
+    "past": "Rs 9.3k decor/kites (2025-26)",
+    "tip": null
+   },
+   {
+    "cat": "Decor",
+    "item": "Decor, kites, props",
+    "basis": "fixed",
+    "q": {
+     "m": "fixed",
+     "n": 1
+    },
+    "rate": 9000,
+    "past": "Rs 9.3k",
+    "tip": null
+   },
+   {
+    "cat": "Prizes",
+    "item": "Prizes and gifts",
+    "basis": "fixed",
+    "q": {
+     "m": "fixed",
+     "n": 1
+    },
+    "rate": 10000,
+    "past": null,
+    "tip": null
+   },
+   {
+    "cat": "Photo/video",
+    "item": "Photographer + videographer",
+    "basis": "fixed",
+    "q": {
+     "m": "fixed",
+     "n": 1
+    },
+    "rate": 12000,
+    "past": "Rs 2k (2025-26)",
+    "tip": null
+   },
+   {
+    "cat": "Safety",
+    "item": "First aid, security, transport",
+    "basis": "fixed",
+    "q": {
+     "m": "fixed",
+     "n": 1
+    },
+    "rate": 12000,
+    "past": null,
+    "tip": null
+   },
+   {
+    "cat": "Reserve",
+    "item": "Contingency (BOD approval to use)",
+    "basis": "fixed",
+    "q": {
+     "m": "fixed",
+     "n": 1
+    },
+    "rate": 26000,
+    "past": "Rs 50k damages paid in 2025-26",
+    "tip": null
+   }
+  ],
+  "tasks": [
+   {
+    "task": "BOD approves concept and budget",
+    "days": 250,
+    "owner": "Director"
+   },
+   {
+    "task": "Check SOP; request deviation approval if needed",
+    "days": 150,
+    "owner": "Director"
+   },
+   {
+    "task": "Shortlist 3 venues; written quotes with per-head price",
+    "days": 140,
+    "owner": "Director"
+   },
+   {
+    "task": "Site visit; check safety and cancellation terms",
+    "days": 130,
+    "owner": "Chair"
+   },
+   {
+    "task": "Sign contract with deposit and damage clause",
+    "days": 110,
+    "owner": "Director + Treasurer"
+   },
+   {
+    "task": "Open registration; announce theme",
+    "days": 75,
+    "owner": "Secretary"
+   },
+   {
+    "task": "Lock headcount; room list; transport",
+    "days": 21,
+    "owner": "Secretary"
+   },
+   {
+    "task": "Final payment; safety plan; first aid",
+    "days": 7,
+    "owner": "Chair"
+   },
+   {
+    "task": "EVENT DAY",
+    "days": 0,
+    "owner": "Chair"
+   },
+   {
+    "task": "Report + photos to Digital Connect (48 h)",
+    "days": -2,
+    "owner": "Director"
+   },
+   {
+    "task": "Expense sheet with all bills in one PDF (7 days)",
+    "days": -7,
+    "owner": "Director"
+   },
+   {
+    "task": "Feedback summary and lessons for next year",
+    "days": -14,
+    "owner": "Director"
+   }
+  ],
+  "vendors": [
+   "Resort / venue",
+   "Entertainment act",
+   "Games / activity vendor",
+   "Transport",
+   "Photographer / videographer",
+   "Decor / props"
+  ],
+  "lessons": [
+   "2025-26: Rs 7.46L vs Rs 4.73L budget (+58%); the resort invoice was 88% of the cost and Rs 50k damages were settled.",
+   "Headcount was not recorded, so there is no cost-per-head benchmark.",
+   "A day picnic removes the stay cost; the overnight format is the main cost driver."
+  ]
+ },
+ {
+  "id": "agm",
+  "name": "AGM (with Picnic weekend)",
+  "type": "Chapter",
+  "month": "January",
+  "date": "2028-01-09",
+  "sop": 6,
+  "rule": null,
+  "showUp": 0.8,
+  "regsPerMember": 0.6111111111111112,
+  "guestCharge": 500,
+  "guests": 0,
+  "sponsor": 0,
+  "share": 1,
+  "sponsorAllowed": false,
+  "bylaws": [
+   "The AGM is held in December or January (Secretary: not later than 10 February).",
+   "The audited accounts are placed only after BOD approval and recommendation at the BOD meeting in November.",
+   "Members receive a copy of the audited accounts at least 7 days before the AGM.",
+   "Each BOD summarises their program: highlights, challenges and learning.",
+   "The Nomination Committee elected by members is announced."
+  ],
+  "objectives": [
+   {
+    "title": "Timely AGM",
+    "target": "Held by end of January and never later than 10 February"
+   },
+   {
+    "title": "Quorum and attendance",
+    "target": "1/3 quorum met; >= 50% of members present"
+   },
+   {
+    "title": "Transparent accounts",
+    "target": "Audited accounts circulated >= 7 days before; notice and agenda >= 15 days ahead"
+   },
+   {
+    "title": "Recognise members",
+    "target": "Declare Nomination Committee result; Passport stamp awards (8+ stamps)"
+   }
+  ],
+  "ideas": [
+   {
+    "title": "Year in Review Film",
+    "desc": "5-minute film with clips from every event",
+    "cost": "Low"
+   },
+   {
+    "title": "Every Director gets 3 minutes",
+    "desc": "Highlights, challenges and learnings",
+    "cost": "Very low"
+   },
+   {
+    "title": "Child felicitation",
+    "desc": "Recognise children's achievements",
+    "cost": "Low"
+   }
+  ],
+  "lines": [
+   {
+    "cat": "Venue",
+    "item": "Hall (nil if clubbed with Picnic)",
+    "basis": "fixed",
+    "q": {
+     "m": "fixed",
+     "n": 1
+    },
+    "rate": 8000,
+    "past": "AGM clubbed with Picnic weekend (2025-26)",
+    "tip": null
+   },
+   {
+    "cat": "Food",
+    "item": "Tea / snacks / dinner",
+    "basis": "per attendee",
+    "q": {
+     "m": "att",
+     "k": 1.0,
+     "r": null
+    },
+    "rate": 250,
+    "past": "Rs 4,850 total AGM spend (2025-26)",
+    "tip": "Past spend was small; confirm the format"
+   },
+   {
+    "cat": "Recognition",
+    "item": "Child felicitation, mementos, stamp awards",
+    "basis": "fixed",
+    "q": {
+     "m": "fixed",
+     "n": 1
+    },
+    "rate": 11000,
+    "past": null,
+    "tip": null
+   },
+   {
+    "cat": "Printing",
+    "item": "Notice, audited accounts, minutes",
+    "basis": "fixed",
+    "q": {
+     "m": "fixed",
+     "n": 1
+    },
+    "rate": 2000,
+    "past": null,
+    "tip": null
+   },
+   {
+    "cat": "AV",
+    "item": "Stage, sound, screen",
+    "basis": "fixed",
+    "q": {
+     "m": "fixed",
+     "n": 1
+    },
+    "rate": 5000,
+    "past": null,
+    "tip": null
+   },
+   {
+    "cat": "Photo",
+    "item": "Photographer",
+    "basis": "fixed",
+    "q": {
+     "m": "fixed",
+     "n": 1
+    },
+    "rate": 2000,
+    "past": null,
+    "tip": null
+   },
+   {
+    "cat": "Misc",
+    "item": "Other",
+    "basis": "fixed",
+    "q": {
+     "m": "fixed",
+     "n": 1
+    },
+    "rate": 2000,
+    "past": null,
+    "tip": null
+   }
+  ],
+  "tasks": [
+   {
+    "task": "BOD fixes AGM date and agenda",
+    "days": 90,
+    "owner": "Secretary"
+   },
+   {
+    "task": "Treasurer shares draft accounts; audit complete",
+    "days": 45,
+    "owner": "Treasurer"
+   },
+   {
+    "task": "Send notice and agenda (>= 15 days)",
+    "days": 21,
+    "owner": "Secretary"
+   },
+   {
+    "task": "Circulate audited accounts (>= 7 days)",
+    "days": 7,
+    "owner": "Treasurer"
+   },
+   {
+    "task": "Nomination Committee declaration ready",
+    "days": 3,
+    "owner": "Secretary"
+   },
+   {
+    "task": "Circulate minutes (within 7 days)",
+    "days": -7,
+    "owner": "Secretary"
+   },
+   {
+    "task": "EVENT DAY",
+    "days": 0,
+    "owner": "Chair"
+   },
+   {
+    "task": "Report + photos to Digital Connect (48 h)",
+    "days": -2,
+    "owner": "Director"
+   },
+   {
+    "task": "Expense sheet with all bills in one PDF (7 days)",
+    "days": -7,
+    "owner": "Director"
+   },
+   {
+    "task": "Feedback summary and lessons for next year",
+    "days": -14,
+    "owner": "Director"
+   }
+  ],
+  "vendors": [
+   "Hall (if separate)",
+   "Caterer",
+   "Photographer"
+  ],
+  "lessons": [
+   "2025-26 AGM spend was only Rs 4,850 against a Rs 38k budget; it ran with the Picnic weekend.",
+   "Accounts are due to members at least 7 days before; audit timing drives the date."
+  ]
+ },
+ {
+  "id": "mahesh_idol",
+  "name": "Mahesh Idol",
+  "type": "Common event",
+  "month": "February",
+  "date": "2028-02-13",
+  "sop": 5,
+  "rule": {
+   "perMember": true
+  },
+  "showUp": 0.85,
+  "regsPerMember": 0.6666666666666666,
+  "guestCharge": 500,
+  "guests": 0,
+  "sponsor": 0,
+  "share": 1,
+  "sponsorAllowed": false,
+  "bylaws": [
+   "14.1 Objective: identify an Idol among Maheshwari professionals aged 25 to 45 through contests.",
+   "14.2 Implement as per the SOP.",
+   "14.3 A joint program of all MPFs, led by one chapter in the Zone on rotation."
+  ],
+  "objectives": [
+   {
+    "title": "Field strong participants",
+    "target": "Participants aged 25-45 from Uptown; internal audition >= 30 entries"
+   },
+   {
+    "title": "Support the lead chapter",
+    "target": "Volunteers and promotion as agreed"
+   },
+   {
+    "title": "Prepare contestants",
+    "target": ">= 2 coaching sessions"
+   },
+   {
+    "title": "Contribution within plan",
+    "target": "Uptown contribution = Rs 500 x members, paid on time; no extra ask from members"
+   }
+  ],
+  "ideas": [
+   {
+    "title": "Idol Boot Camp",
+    "desc": "Vocal, stage presence and grooming sessions by member experts",
+    "cost": "Low"
+   },
+   {
+    "title": "Journey Reels",
+    "desc": "Behind-the-scenes clips from audition to final",
+    "cost": "Very low"
+   },
+   {
+    "title": "Mock Audition Night",
+    "desc": "Friendly low-stakes round before the main event",
+    "cost": "Low"
+   }
+  ],
+  "lines": [
+   {
+    "cat": "Contribution",
+    "item": "Chapter contribution to the common event",
+    "basis": "per member",
+    "q": {
+     "m": "members",
+     "k": 1
+    },
+    "rate": "cpm",
+    "past": "Uptown cost Rs 62k + Rs 11.5k idol in 2025-26",
+    "tip": "Paid to the lead chapter; confirm amount, date and account early"
+   },
+   {
+    "cat": "Optional",
+    "item": "Internal audition round and coaching sessions",
+    "basis": "fixed",
+    "q": {
+     "m": "fixed",
+     "n": 0
+    },
+    "rate": 6000,
+    "past": null,
+    "tip": "Qty 0 = not budgeted; set 1 only if the BOD funds it from contingency"
+   },
+   {
+    "cat": "If Uptown leads",
+    "item": "Hall / stage, judges, prizes, AV, photo",
+    "basis": "fixed",
+    "q": {
+     "m": "fixed",
+     "n": 0
+    },
+    "rate": 0,
+    "past": "Total event Rs 62k (2025-26)",
+    "tip": "All chapters' contributions fund the lead chapter; enter quotes here"
+   }
+  ],
+  "tasks": [
+   {
+    "task": "Confirm lead chapter and Uptown role",
+    "days": 120,
+    "owner": "Director"
+   },
+   {
+    "task": "BOD approves budget (lead or support)",
+    "days": 100,
+    "owner": "Director"
+   },
+   {
+    "task": "Internal audition round",
+    "days": 60,
+    "owner": "Chair"
+   },
+   {
+    "task": "Coaching sessions",
+    "days": 45,
+    "owner": "Chair"
+   },
+   {
+    "task": "Contribution paid to lead chapter",
+    "days": 30,
+    "owner": "Treasurer"
+   },
+   {
+    "task": "EVENT DAY",
+    "days": 0,
+    "owner": "Chair"
+   },
+   {
+    "task": "Report + photos to Digital Connect (48 h)",
+    "days": -2,
+    "owner": "Director"
+   },
+   {
+    "task": "Expense sheet with all bills in one PDF (7 days)",
+    "days": -7,
+    "owner": "Director"
+   },
+   {
+    "task": "Feedback summary and lessons for next year",
+    "days": -14,
+    "owner": "Director"
+   }
+  ],
+  "vendors": [
+   "Hall / stage",
+   "AV / sound",
+   "Photographer",
+   "Trophy supplier"
+  ],
+  "lessons": [
+   "2025-26: Rs 61.9k plus a Rs 11.5k brass idol booked as a fixed asset.",
+   "Budget now follows the common-event rule: Rs 500 per member. Confirm the amount with the lead chapter."
+  ]
+ },
+ {
+  "id": "presidents_choice",
+  "name": "President's Choice",
+  "type": "Chapter",
+  "month": "March",
+  "date": "2028-03-12",
+  "sop": 7,
+  "rule": null,
+  "showUp": 0.85,
+  "regsPerMember": 1.111111111111111,
+  "guestCharge": 500,
+  "guests": 0,
+  "sponsor": 0,
+  "share": 1,
+  "sponsorAllowed": false,
+  "bylaws": [
+   "7.1 Objective: give the President freedom to conduct a program of their choice; preference may be given to social awareness programs.",
+   "7.2 Follow the updated guidelines on President's Choice.",
+   "7.3 A chapter-level program of every MPF.",
+   "7.4 Avoid programs like Picnic and Sports under this activity."
+  ],
+  "objectives": [
+   {
+    "title": "Choose a cause early",
+    "target": "Cause and written proposal by 30 April"
+   },
+   {
+    "title": "Make the impact measurable",
+    "target": "Outcome set up front (people reached, hours, items); impact report in 30 days"
+   },
+   {
+    "title": "Follow the guidelines",
+    "target": "Social-awareness focus; avoid picnic / sports programs (bye-law 7.4)"
+   },
+   {
+    "title": "Cost discipline",
+    "target": "Net cost <= allocation (2025-26 was +13.6% over)"
+   }
+  ],
+  "ideas": [
+   {
+    "title": "Uptown for Good",
+    "desc": "Skill-based volunteering: legal aid, financial literacy, career guidance",
+    "cost": "Low"
+   },
+   {
+    "title": "Books and Bags Drive",
+    "desc": "Collect and sort school supplies for ~200 children",
+    "cost": "Low"
+   },
+   {
+    "title": "Blood and Organ Donor Drive",
+    "desc": "Camp with a medical partner and awareness talk",
+    "cost": "Low"
+   },
+   {
+    "title": "Cyber Safe Seniors",
+    "desc": "Teach seniors UPI and scam safety",
+    "cost": "Very low"
+   }
+  ],
+  "lines": [
+   {
+    "cat": "Venue",
+    "item": "Venue / site",
+    "basis": "fixed",
+    "q": {
+     "m": "fixed",
+     "n": 1
+    },
+    "rate": 25000,
+    "past": "Resort evening (2025-26): Rs 1.57L total",
+    "tip": "Choose a low-cost venue for a social-cause program"
+   },
+   {
+    "cat": "Food",
+    "item": "Meals / refreshments",
+    "basis": "per attendee",
+    "q": {
+     "m": "att",
+     "k": 1.0,
+     "r": null
+    },
+    "rate": 350,
+    "past": null,
+    "tip": null
+   },
+   {
+    "cat": "Program",
+    "item": "Expert / trainer / facilitator",
+    "basis": "fixed",
+    "q": {
+     "m": "fixed",
+     "n": 1
+    },
+    "rate": 25000,
+    "past": "Rs 20-30k typical",
+    "tip": null
+   },
+   {
+    "cat": "Cause",
+    "item": "Materials for the cause (books, saplings, kits)",
+    "basis": "fixed",
+    "q": {
+     "m": "fixed",
+     "n": 1
+    },
+    "rate": 20000,
+    "past": null,
+    "tip": null
+   },
+   {
+    "cat": "Printing",
+    "item": "Flex, forms, certificates",
+    "basis": "fixed",
+    "q": {
+     "m": "fixed",
+     "n": 1
+    },
+    "rate": 3000,
+    "past": null,
+    "tip": null
+   },
+   {
+    "cat": "Photo",
+    "item": "Photo / video + impact report",
+    "basis": "fixed",
+    "q": {
+     "m": "fixed",
+     "n": 1
+    },
+    "rate": 5000,
+    "past": null,
+    "tip": null
+   },
+   {
+    "cat": "Misc",
+    "item": "Other",
+    "basis": "fixed",
+    "q": {
+     "m": "fixed",
+     "n": 1
+    },
+    "rate": 2000,
+    "past": null,
+    "tip": null
+   }
+  ],
+  "tasks": [
+   {
+    "task": "Choose cause; written proposal by 30 April",
+    "days": 317,
+    "owner": "President"
+   },
+   {
+    "task": "BOD approves proposal and budget",
+    "days": 200,
+    "owner": "President"
+   },
+   {
+    "task": "Partner NGO / institution confirmed",
+    "days": 120,
+    "owner": "Director"
+   },
+   {
+    "task": "Volunteer sign-up (target >= 50% members)",
+    "days": 60,
+    "owner": "Chair"
+   },
+   {
+    "task": "Beneficiary / participant list confirmed",
+    "days": 21,
+    "owner": "Chair"
+   },
+   {
+    "task": "Impact report template ready",
+    "days": 14,
+    "owner": "Director"
+   },
+   {
+    "task": "EVENT DAY",
+    "days": 0,
+    "owner": "Chair"
+   },
+   {
+    "task": "Report + photos to Digital Connect (48 h)",
+    "days": -2,
+    "owner": "Director"
+   },
+   {
+    "task": "Expense sheet with all bills in one PDF (7 days)",
+    "days": -7,
+    "owner": "Director"
+   },
+   {
+    "task": "Feedback summary and lessons for next year",
+    "days": -14,
+    "owner": "Director"
+   }
+  ],
+  "vendors": [
+   "NGO / partner institution",
+   "Venue",
+   "Photographer",
+   "Printer"
+  ],
+  "lessons": [
+   "2025-26: Rs 1.57L vs Rs 1.38L budget (+13.6%): couple-bonding session, jamming, movie night at a resort.",
+   "Bye-law 7.4: avoid picnic / sports type programs here.",
+   "Set the outcome measure before booking anything."
+  ]
+ },
+ {
+  "id": "mes_srujan",
+  "name": "MES and Srujan",
+  "type": "New portfolio",
+  "month": "Apr-Mar",
+  "date": "2027-06-20",
+  "sop": 0.5,
+  "rule": null,
+  "showUp": 0.85,
+  "regsPerMember": 0.3888888888888889,
+  "guestCharge": 500,
+  "guests": 0,
+  "sponsor": 0,
+  "share": 1,
+  "sponsorAllowed": false,
+  "bylaws": [
+   "17.1 Additional Director post created from 2026-27 to assist Mentorship and Entrepreneurship (MES) and Srujan.",
+   "17.2 MES is a continuous, year-round initiative under the direct guidance of the GC.",
+   "17.3 Srujan is the bi-annual MPF calendar, released at Mahesh Gaurav and Mahesh Idol.",
+   "17.4 The Director solicits mentor and mentee support for MES and articles for Srujan."
+  ],
+  "objectives": [
+   {
+    "title": "Launch the mentorship program",
+    "target": "Kickoff by June; >= 20 mentors and >= 30 mentees enrolled"
+   },
+   {
+    "title": "Keep pairs active",
+    "target": ">= 80% of pairs meet at least monthly"
+   },
+   {
+    "title": "Feed Srujan",
+    "target": ">= 25 articles or stories contributed"
+   },
+   {
+    "title": "Show outcomes",
+    "target": "Mentee survey at 3 and 6 months; >= 5 success stories"
+   }
+  ],
+  "ideas": [
+   {
+    "title": "Mentor Match Day",
+    "desc": "Speed-matching event for mentors and mentees",
+    "cost": "Low"
+   },
+   {
+    "title": "One Page, One Lesson",
+    "desc": "Campaign asking members to write one page on one lesson learned",
+    "cost": "Very low"
+   },
+   {
+    "title": "Career Clinic",
+    "desc": "Free CV and interview help for students and young professionals",
+    "cost": "Low"
+   }
+  ],
+  "lines": [
+   {
+    "cat": "Kickoff",
+    "item": "Tea / snacks",
+    "basis": "per attendee",
+    "q": {
+     "m": "att",
+     "k": 1.0,
+     "r": null
+    },
+    "rate": 70,
+    "past": "New from 2026-27",
+    "tip": null
+   },
+   {
+    "cat": "Kickoff",
+    "item": "Printing, badges",
+    "basis": "fixed",
+    "q": {
+     "m": "fixed",
+     "n": 1
+    },
+    "rate": 1500,
+    "past": null,
+    "tip": null
+   },
+   {
+    "cat": "Recognition",
+    "item": "Mentor certificates / thank-you",
+    "basis": "fixed",
+    "q": {
+     "m": "fixed",
+     "n": 1
+    },
+    "rate": 2000,
+    "past": null,
+    "tip": null
+   },
+   {
+    "cat": "Srujan",
+    "item": "Contest prizes / printing",
+    "basis": "fixed",
+    "q": {
+     "m": "fixed",
+     "n": 1
+    },
+    "rate": 1500,
+    "past": null,
+    "tip": null
+   }
+  ],
+  "tasks": [
+   {
+    "task": "BOD approves program plan",
+    "days": 60,
+    "owner": "Director"
+   },
+   {
+    "task": "Mentor and mentee enrolment drive",
+    "days": 45,
+    "owner": "Director"
+   },
+   {
+    "task": "Mentor orientation",
+    "days": 20,
+    "owner": "Director"
+   },
+   {
+    "task": "Matching done",
+    "days": 7,
+    "owner": "Director"
+   },
+   {
+    "task": "EVENT DAY",
+    "days": 0,
+    "owner": "Chair"
+   },
+   {
+    "task": "Report + photos to Digital Connect (48 h)",
+    "days": -2,
+    "owner": "Director"
+   },
+   {
+    "task": "Expense sheet with all bills in one PDF (7 days)",
+    "days": -7,
+    "owner": "Director"
+   },
+   {
+    "task": "Feedback summary and lessons for next year",
+    "days": -14,
+    "owner": "Director"
+   }
+  ],
+  "vendors": [
+   "Venue (can be free / online)",
+   "Printer"
+  ],
+  "lessons": [
+   "New portfolio from 2026-27; mostly digital and low cost. First-year baselines will come from 2026-27 results.",
+   "Link with SAMVID for a mentor zone."
+  ]
+ }
+]
