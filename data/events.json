@@ -279,11 +279,13 @@
    "2026: 345 registered, 270 came (22% no-show). Reminders and a firm headcount date protect catering spend.",
    "Venue hire has ranged Rs 10-21k; negotiate early and check what is included.",
    "Speaker hospitality is small but easy to forget: water, fruit, coconut, dry fruits."
-  ]
+  ],
+  "sub": "",
+  "owner": "president_elect"
  },
  {
   "id": "prib",
-  "name": "PRIB - Celebrations & Image Building",
+  "name": "PRIB",
   "type": "Portfolio",
   "month": "Apr-Mar",
   "date": "2027-09-12",
@@ -528,7 +530,9 @@
    "H1 2026 ran for Rs 19.4k with 100 attendees, so lean works.",
    "Gift invoices were spread over the year; one bulk order is easier to budget.",
    "Plan the repeat of the H1 tasks for H2; this tab uses the H1 date as the anchor."
-  ]
+  ],
+  "sub": "Celebrations & Image Building",
+  "owner": "director"
  },
  {
   "id": "joy_of_life",
@@ -798,7 +802,9 @@
    "Food is ~50-55% of cost; one headline experience is ~15-30%.",
    "Events so far were mostly member-only. The bye-law asks for community awareness through a Maheshwari organisation.",
    "Advances (Rs 10k caterer, Rs 15k activity) were paid personally; use the Treasurer for advances."
-  ]
+  ],
+  "sub": "",
+  "owner": "director"
  },
  {
   "id": "digital_referral",
@@ -1005,7 +1011,9 @@
    "2026 breakfast: 121 registered, 103 attended, Rs 55.5k spent, Rs 64.5k guest charges collected. Net cost to the chapter was nil.",
    "Digital spend was only Rs 6.5k in 2025-26; the value is in discipline (48-hour reports), not money.",
    "The venue had a minimum bill; headcount below it still costs the minimum."
-  ]
+  ],
+  "sub": "",
+  "owner": "director"
  },
  {
   "id": "mahesh_gaurav",
@@ -1169,11 +1177,13 @@
   "lessons": [
    "2025-26: jointly run with all chapters and MFCT; Uptown spend only Rs 12.1k against Rs 43k budget.",
    "Budget now follows the common-event rule: Rs 500 per member. Confirm the amount with the lead chapter."
-  ]
+  ],
+  "sub": "",
+  "owner": "director"
  },
  {
   "id": "samvid",
-  "name": "SAMVID (Zone 3 Conclave)",
+  "name": "SAMVID",
   "type": "Zonal event",
   "month": "September",
   "date": "2027-09-12",
@@ -1377,7 +1387,9 @@
    "2025: total cost Rs 82,630 shared three ways (Rs 27.5k each); food was Rs 60k of it.",
    "The venue was an institutional partner, so there was no hall charge.",
    "Set the Uptown share % in Event inputs (default 33%)."
-  ]
+  ],
+  "sub": "Zone 3 Conclave",
+  "owner": "director"
  },
  {
   "id": "gift_of_education",
@@ -1558,7 +1570,9 @@
   "lessons": [
    "Raised through donations; no chapter allocation in 2025-26 or 2026-27. Sponsorship is not permitted for this event, so confirm who pays any event cost with the zone.",
    "Success is measured in funds raised and 80G compliance, not event cost. Agree a funding source for any event cost with the Treasurer beforehand."
-  ]
+  ],
+  "sub": "",
+  "owner": "director"
  },
  {
   "id": "diwali_milan",
@@ -1837,11 +1851,13 @@
    "Venue was Rs 1.9L of about Rs 3.3L (2025). Decoration was Rs 84.5k.",
    "Headcount is not recorded in the files. Record it this time so per-head costs can be set.",
    "2025 category items add to Rs 3.50L against Rs 3.30L reported; keep a clean ledger."
-  ]
+  ],
+  "sub": "",
+  "owner": "director"
  },
  {
   "id": "bop_sports",
-  "name": "Battle of Professionals (BCL + Sports)",
+  "name": "Battle of Professionals",
   "type": "Chapter",
   "month": "December",
   "date": "2027-12-12",
@@ -2100,7 +2116,9 @@
    "2025: BCL cost Rs 5.63L, Auction Rs 81.8k, Other sports Rs 81.3k; net to the chapter was Rs 1.97L.",
    "Sponsors listed were Rs 2.15L; team fees were Rs 13-15k each.",
    "Enter sponsor value and team fees (paying guests) in Event inputs to match signed commitments."
-  ]
+  ],
+  "sub": "BCL + Sports",
+  "owner": "director"
  },
  {
   "id": "picnic",
@@ -2340,11 +2358,13 @@
    "2025-26: Rs 7.46L vs Rs 4.73L budget (+58%); the resort invoice was 88% of the cost and Rs 50k damages were settled.",
    "Headcount was not recorded, so there is no cost-per-head benchmark.",
    "A day picnic removes the stay cost; the overnight format is the main cost driver."
-  ]
+  ],
+  "sub": "",
+  "owner": "director"
  },
  {
   "id": "agm",
-  "name": "AGM (with Picnic weekend)",
+  "name": "AGM",
   "type": "Chapter",
   "month": "January",
   "date": "2028-01-09",
@@ -2546,7 +2566,9 @@
   "lessons": [
    "2025-26 AGM spend was only Rs 4,850 against a Rs 38k budget; it ran with the Picnic weekend.",
    "Accounts are due to members at least 7 days before; audit timing drives the date."
-  ]
+  ],
+  "sub": "With the Picnic weekend",
+  "owner": "secretary"
  },
  {
   "id": "mahesh_idol",
@@ -2699,7 +2721,9 @@
   "lessons": [
    "2025-26: Rs 61.9k plus a Rs 11.5k brass idol booked as a fixed asset.",
    "Budget now follows the common-event rule: Rs 500 per member. Confirm the amount with the lead chapter."
-  ]
+  ],
+  "sub": "",
+  "owner": "director"
  },
  {
   "id": "presidents_choice",
@@ -2911,7 +2935,9 @@
    "2025-26: Rs 1.57L vs Rs 1.38L budget (+13.6%): couple-bonding session, jamming, movie night at a resort.",
    "Bye-law 7.4: avoid picnic / sports type programs here.",
    "Set the outcome measure before booking anything."
-  ]
+  ],
+  "sub": "",
+  "owner": "director"
  },
  {
   "id": "mes_srujan",
@@ -3069,6 +3095,8 @@
   "lessons": [
    "New portfolio from 2026-27; mostly digital and low cost. First-year baselines will come from 2026-27 results.",
    "Link with SAMVID for a mentor zone."
-  ]
+  ],
+  "sub": "",
+  "owner": "director"
  }
 ]

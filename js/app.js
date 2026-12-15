@@ -1,5 +1,5 @@
-import * as F from './fb.js?v=3';
-import { inr, num, receipts, allocation, ctxFor, qtyOf, rateOf, totals, addDays, fmtDate, templateLines } from './calc.js?v=3';
+import * as F from './fb.js?v=5';
+import { inr, num, receipts, allocation, ctxFor, qtyOf, rateOf, totals, addDays, fmtDate, templateLines } from './calc.js?v=5';
 
 const $app = document.getElementById('app');
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -9,12 +9,18 @@ const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 
 const STAT = { none: ['Not started', 'gray'], draft: ['Draft', 'amber'], submitted: ['Submitted', 'blue'], returned: ['Returned', 'red'], approved: ['Approved', 'green'] };
 const pill = (t, c) => `<span class="pill ${c}">${esc(t)}</span>`;
 const statPill = (s) => { const [t, c] = STAT[s || 'none']; return pill(t, c); };
-const ROLE_LABEL = { president: 'President', secretary: 'Secretary', treasurer: 'Treasurer', director: 'Director' };
-const EXTRA_PORTFOLIOS = ['Immediate Past President', 'President Elect - MDR'];
+const ROLE_LABEL = { president: 'President', past_president: 'Immediate Past President', president_elect: 'President Elect', secretary: 'Secretary', treasurer: 'Treasurer', director: 'Director' };
+const ROLE_ORDER = ['president', 'past_president', 'president_elect', 'secretary', 'treasurer', 'director'];
+const RO = () => S.eff && S.eff.role === 'past_president';   // read-only role
+const OWNS = ['director', 'president_elect', 'secretary'];            // roles that own an event page
+const ownedEvent = (role) => (S.EV.find((e) => e.owner === role && role !== 'director') || {}).id || '';
+const portfolioOf = (u) => (u.role === 'director' ? ((S.EVM[u.eventId] || {}).name || u.portfolio || 'Director') : ROLE_LABEL[u.role] || u.portfolio || '');
 
 const TABS = {
   director: [['home', 'Home'], ['event', 'My event'], ['calendar', 'Calendar'], ['mom', 'MOM']],
-  secretary: [['home', 'Home'], ['calendar', 'Calendar'], ['meetings', 'Meetings'], ['mom', 'MOM']],
+  past_president: [['home', 'Overview'], ['events', 'Events'], ['meetings', 'Meetings'], ['mom', 'MOM'], ['mdr', 'MDR']],
+  president_elect: [['home', 'Home'], ['event', 'Ashirwad'], ['mdr', 'MDR'], ['calendar', 'Calendar'], ['mom', 'MOM']],
+  secretary: [['home', 'Home'], ['event', 'AGM'], ['calendar', 'Calendar'], ['meetings', 'Meetings'], ['mom', 'MOM']],
   treasurer: [['home', 'Home'], ['year', 'Year plan'], ['budgets', 'Budgets'], ['review', 'Review']],
   president: [['home', 'Overview'], ['events', 'Events'], ['people', 'People'], ['viewas', 'View as']],
 };
@@ -89,7 +95,7 @@ async function eventDate(eid) {
 function roleObjectives(label) {
   const rows = S.CFG.roles.filter((r) => r.portfolio === label);
   if (!rows.length) return '';
-  return `<div class="card"><div class="lbl">Suggested objectives for ${esc(label)}</div>${rows.map((r) => `<div class="line"><div style="font-weight:700">${esc(r.objective)}</div><div class="hint">${esc(r.target)}</div></div>`).join('')}</div>`;
+  return `<div class="card"><div class="lbl">Suggested objectives for ${esc(label)}</div>${rows.map((r) => `<div class="line"><div style="font-weight:700">${esc(r.objective)}</div><div class="hint"><b>Target:</b> ${esc(r.target)}</div>${r.why ? `<div class="hint"><b>Why:</b> ${esc(r.why)}</div>` : ''}</div>`).join('')}</div>`;
 }
 
 // =====================================================================
@@ -103,7 +109,7 @@ async function dHome() {
   }
   const ev = S.EVM[eid];
   frame({ title: ev.name, body: '' }); loading();
-  const [pub, proj, ed, moms] = await Promise.all([F.get('published/' + eid), F.get('projections/' + eid), eventDate(eid), F.list('mom', 'status', 'published')]);
+  const [pub, proj, ed, moms, sugg] = await Promise.all([F.get('published/' + eid), F.get('projections/' + eid), eventDate(eid), F.list('mom', 'status', 'published'), F.list('suggestions', 'eventId', eid).catch(() => [])]);
   const budget = pub ? pub.amount : null;
   const { t } = projView(ev, proj, budget);
   const actions = moms.flatMap((m) => (m.actions || []).filter((a) => a.owner === eid).map((a) => ({ ...a, mom: m.title })));
@@ -117,18 +123,19 @@ async function dHome() {
     <div class="card"><div class="lbl" style="margin-bottom:6px">Action items from published MOM</div>
       ${actions.length ? actions.map((a) => `<div class="row line"><span>${esc(a.text)}</span><span class="lbl">${a.due ? 'by ' + esc(fmtDate(a.due)) : ''}</span></div>`).join('') : '<div class="hint">Nothing assigned to you.</div>'}</div>
     <div class="card row"><div><div class="lbl">Event date</div><div style="font-weight:700">${esc(fmtDate(ed.date))}</div></div>${pill(ed.kind.split(',')[0].split('.')[0], ed.kind.startsWith('Confirmed') ? 'green' : 'blue')}</div>
-    <div class="grid2"><a class="tile" href="#/event/bylaws">Bye-laws ›</a><a class="tile" href="#/event/past">Past reference ›</a><a class="tile" href="#/event/ideas">Ideas ›</a><a class="tile" href="#/event/timeline">Timeline ›</a></div>`,
+    <div class="grid2"><a class="tile" href="#/event/bylaws">Bye-laws ›</a><a class="tile" href="#/event/past">Past reference ›</a><a class="tile" href="#/event/ideas">Ideas ›</a><a class="tile" href="#/event/timeline">Timeline ›</a></div>
+    <a class="tile" href="#/event/suggest"><span>Suggestions</span>${pill(String(sugg.length), sugg.length ? 'blue' : 'gray')}</a>${S.eff.role === 'president_elect' ? roleObjectives('President Elect') : ''}`,
   });
 }
 
-const SUBS = [['bylaws', 'Bye-laws'], ['past', 'Past reference'], ['budget', 'Budget'], ['projection', 'Projection'], ['ideas', 'Ideas'], ['timeline', 'Timeline']];
+const SUBS = [['bylaws', 'Bye-laws'], ['past', 'Past reference'], ['budget', 'Budget'], ['projection', 'Projection'], ['ideas', 'Ideas'], ['timeline', 'Timeline'], ['suggest', 'Suggestions']];
 async function dEvent() {
   const eid = S.eff.eventId;
-  if (!eid) { location.hash = '#/home'; return; }
+  if (!eid) { location.hash = RO() ? '#/events' : '#/home'; return; }
   const ev = S.EVM[eid];
   const sub = location.hash.split('/')[2] || 'bylaws';
   const seg = `<nav class="seg" aria-label="Event sections">${SUBS.map(([k, l]) => `<a href="#/event/${k}" class="${k === sub ? 'on' : ''}">${l}</a>`).join('')}</nav>`;
-  frame({ title: ev.name, sub: ev.type, body: seg + '<div id="sub"></div>' });
+  frame({ title: ev.name, sub: ev.type + (ev.sub ? ' · ' + ev.sub : ''), body: seg + '<div id="sub"></div>' });
   const sb = document.getElementById('sub'); sb.innerHTML = '<div class="lbl">Loading…</div>';
   if (sub === 'bylaws') sb.innerHTML = subBylaws(ev);
   else if (sub === 'past') sb.innerHTML = subPast(ev);
@@ -136,6 +143,18 @@ async function dEvent() {
   else if (sub === 'projection') await subProjection(ev);
   else if (sub === 'ideas') await subIdeas(ev);
   else if (sub === 'timeline') await subTimeline(ev);
+  else if (sub === 'suggest') { await subSuggest(ev); return; }
+  if (RO()) {
+    sb.insertAdjacentHTML('afterbegin', '<div class="card hint">Read-only view.</div>');
+    sb.querySelectorAll('input,textarea,select,button').forEach((n) => { n.disabled = true; });
+  }
+}
+async function subSuggest(ev) {
+  const sb = document.getElementById('sub');
+  const rows = (await F.list('suggestions', 'eventId', ev.id)).sort((a, b) => (b.created || '').localeCompare(a.created || ''));
+  const canWrite = ['past_president', 'president'].includes(S.eff.role) || S.me.role === 'president';
+  sb.innerHTML = `${canWrite ? `<div class="card">${area('sg-text', 'Your suggestion for ' + ev.name, '', 'style="min-height:100px"')}<div class="hint">Visible to the President and this event's owner. Use roles, not personal names.</div><button class="btn" data-act="sgadd" data-id="${ev.id}" style="flex:none;margin-top:8px">Add suggestion</button></div>` : ''}
+  <div class="card"><b>Suggestions (${rows.length})</b>${rows.map((r) => `<div class="line"><div style="white-space:pre-wrap">${esc(r.text)}</div><div class="row"><span class="hint">${esc(ROLE_LABEL[r.role] || r.role)} · ${esc(fmtDate((r.created || '').slice(0, 10)))}</span>${canWrite ? `<button class="lnk bad" data-act="sgdel" data-id="${r.id}" data-ev="${ev.id}">Delete</button>` : ''}</div></div>`).join('') || '<div class="hint">No suggestions yet.</div>'}</div>`;
 }
 
 function subBylaws(ev) {
@@ -164,7 +183,7 @@ let PJ = null;
 async function subProjection(ev) {
   const [pub, proj] = await Promise.all([F.get('published/' + ev.id), F.get('projections/' + ev.id)]);
   const status = proj ? proj.status : 'draft';
-  const canEdit = ['draft', 'returned'].includes(status) || S.eff.role !== 'director';
+  const canEdit = !RO() && (['draft', 'returned'].includes(status) || !OWNS.includes(S.eff.role));
   PJ = { ev, budget: pub ? pub.amount : null, status, comment: proj ? proj.comment : '', canEdit, exists: !!proj };
   const v = projView(ev, proj, PJ.budget);
   PJ.inputs = v.inputs; PJ.lines = JSON.parse(JSON.stringify(v.lines));
@@ -199,7 +218,7 @@ function renderProjection() {
   const bar = document.getElementById('pjbar');
   if (bar) bar.remove();
   if (canEdit) {
-    document.querySelector('.app').insertAdjacentHTML('beforeend', `<div class="bottom" id="pjbar"><button class="btn alt" data-act="pjsave">Save draft</button><button class="btn" data-act="pjsubmit">${S.eff.role === 'director' ? 'Submit to Treasurer' : 'Submit'}</button></div>`);
+    document.querySelector('.app').insertAdjacentHTML('beforeend', `<div class="bottom" id="pjbar"><button class="btn alt" data-act="pjsave">Save draft</button><button class="btn" data-act="pjsubmit">${OWNS.includes(S.eff.role) ? 'Submit to Treasurer' : 'Submit'}</button></div>`);
     if (!PJ.exists || PJ.status === 'draft') document.getElementById('sub').insertAdjacentHTML('beforeend', `<button class="btn red" data-act="pjdiscard" style="flex:none;margin-top:8px">${PJ.exists ? 'Discard this draft' : 'Reset to template'}</button><div class="hint">${PJ.exists ? 'Deletes your saved draft and starts again from the template.' : 'Clears what you typed and starts again from the template.'}</div>`);
   }
   recalc();
@@ -274,7 +293,7 @@ async function subTimeline(ev) {
 
 // ---- director calendar and MOM ----
 async function dCalendar() {
-  const eid = S.eff.eventId;
+  const eid = OWNS.includes(S.eff.role) ? S.eff.eventId : '';
   frame({ title: 'Calendar', body: '' }); loading();
   const [pubs, cal] = await Promise.all([F.list('calendarPub'), eid ? F.get('calendar/' + eid) : null]);
   const rows = pubs.filter((p) => p.date).sort((a, b) => a.date.localeCompare(b.date));
@@ -304,7 +323,7 @@ function momRead(m) {
   ${m.decisions ? `<div class="card"><b>Decisions</b><div style="white-space:pre-wrap;margin-top:6px">${esc(m.decisions)}</div></div>` : ''}
   ${own ? `<div class="card"><b>Action items</b>${own}</div>` : ''}`;
 }
-const ownerName = (o) => (S.EVM[o] ? S.EVM[o].name : ({ secretary: 'Secretary', treasurer: 'Treasurer', president: 'President', all: 'All directors' }[o] || o));
+const ownerName = (o) => (S.EVM[o] ? S.EVM[o].name : ({ secretary: 'Secretary', treasurer: 'Treasurer', president: 'President', president_elect: 'President Elect', all: 'All directors' }[o] || o));
 
 // =====================================================================
 // SECRETARY
@@ -342,8 +361,10 @@ async function sMeetings() {
     <a class="btn alt" href="#/meetings" style="flex:none">Back</a>` });
     return;
   }
-  const rows = (await F.list('meetings')).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-  frame({ title: 'BOD meetings', body: `<a class="btn" href="#/meetings/new" style="flex:none">+ Plan a meeting</a>${rows.map((m) => `<a class="tile" href="#/meetings/${m.id}"><span>${esc(m.title)}<br><span class="hint">${esc(fmtDate(m.date))}</span></span><span>›</span></a>`).join('') || '<div class="card hint">No meetings planned.</div>'}` });
+  const [rows0, mm] = await Promise.all([F.list('meetings'), F.list('memberMeets')]);
+  const rows = rows0.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+  const mmHtml = mm.length ? `<div class="card"><b>New member meets</b><div class="hint">Planned by the President Elect (MDR).</div>${mm.sort((a, b) => (a.date || '').localeCompare(b.date || '')).map((m) => `<div class="row line"><span>${esc(m.title || 'New member meet')}<br><span class="hint">${esc(m.where || '')}</span></span><span class="pill blue">${esc(fmtDate(m.date))}</span></div>`).join('')}</div>` : '';
+  frame({ title: 'BOD meetings', body: `<a class="btn" href="#/meetings/new" style="flex:none">+ Plan a meeting</a>${mmHtml}${rows.map((m) => `<a class="tile" href="#/meetings/${m.id}"><span>${esc(m.title)}<br><span class="hint">${esc(fmtDate(m.date))}</span></span><span>›</span></a>`).join('') || '<div class="card hint">No meetings planned.</div>'}` });
 }
 let MM = null, CURMOM = null;
 async function secMom(arg) {
@@ -359,7 +380,7 @@ async function secMom(arg) {
 }
 function renderMomEditor() {
   const { m, actions } = MM;
-  const owners = [...S.EV.map((e) => [e.id, e.name]), ['secretary', 'Secretary'], ['treasurer', 'Treasurer'], ['president', 'President'], ['all', 'All directors']];
+  const owners = [...S.EV.map((e) => [e.id, e.name]), ['secretary', 'Secretary'], ['treasurer', 'Treasurer'], ['president', 'President'], ['president_elect', 'President Elect'], ['all', 'All directors']];
   frame({ title: m.isNew ? 'New MOM' : 'MOM', body: `<div class="card">${field('mm-title', 'Title', m.title || '')}${field('mm-date', 'Meeting date', m.date || '', 'type="date"')}${area('mm-att', 'Present (portfolios, no personal names)', m.attendees || '')}${area('mm-agenda', 'Agenda', m.agenda || '', 'style="min-height:120px"')}${area('mm-dec', 'Decisions', m.decisions || '', 'style="min-height:140px"')}</div>
   <div class="card"><b>Action items</b>${actions.map((a, i) => `<div class="line"><div class="field"><label class="lbl" for="at${i}">Action</label><input class="in" id="at${i}" value="${esc(a.text)}" data-in="act" data-k="text" data-i="${i}"></div>
     <div class="grid2" style="margin-top:6px"><div class="field"><label class="lbl" for="ao${i}">Owner</label><select class="in" id="ao${i}" data-in="act" data-k="owner" data-i="${i}">${owners.map(([v, n]) => `<option value="${v}" ${a.owner === v ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></div>
@@ -488,45 +509,123 @@ async function pHome() {
   frame({ title: 'Overview', body: '' }); loading();
   const [projs, pubs, cal] = await Promise.all([F.list('projections'), F.list('published'), F.list('calendarPub')]);
   const P = Object.fromEntries(projs.map((p) => [p.id, p])), U = Object.fromEntries(pubs.map((p) => [p.id, p.amount])), C = Object.fromEntries(cal.map((p) => [p.id, p.date]));
-  frame({ title: 'Overview', body: `<div class="card"><b>All events</b><div class="scroll"><table class="tb"><tr><th>Event</th><th>Date</th><th>Budget</th><th>Projected</th><th>Status</th></tr>${S.EV.map((e) => `<tr><td>${esc(e.name)}</td><td>${C[e.id] ? esc(fmtDate(C[e.id])) : '-'}</td><td>${U[e.id] === undefined ? '-' : inr(U[e.id])}</td><td>${P[e.id] ? inr(P[e.id].net) : '-'}</td><td>${statPill(P[e.id] && P[e.id].status)}</td></tr>`).join('')}</table></div></div>${roleObjectives('President')}` });
+  frame({ title: 'Overview', body: `<div class="card"><b>All events</b><div class="scroll"><table class="tb"><tr><th>Event</th><th>Date</th><th>Budget</th><th>Projected</th><th>Status</th></tr>${S.EV.map((e) => `<tr><td>${esc(e.name)}</td><td>${C[e.id] ? esc(fmtDate(C[e.id])) : '-'}</td><td>${U[e.id] === undefined ? '-' : inr(U[e.id])}</td><td>${P[e.id] ? inr(P[e.id].net) : '-'}</td><td>${statPill(P[e.id] && P[e.id].status)}</td></tr>`).join('')}</table></div></div>${roleObjectives(RO() ? 'Immediate Past President' : 'President')}` });
 }
 function pEvents() {
-  frame({ title: 'Events', body: `<div class="card hint">Open any event to see and edit it as that event's Director.</div>${S.EV.map((e) => `<button class="tile" data-act="viewdir" data-id="${e.id}" style="width:100%;font:inherit;text-align:left"><span>${esc(e.name)}</span><span>›</span></button>`).join('')}` });
+  frame({ title: 'Events', body: `<div class="card hint">Open any event to see and edit it as its owner.</div>${S.EV.map((e) => `<button class="tile" data-act="viewdir" data-id="${e.id}" style="width:100%;font:inherit;text-align:left"><span>${esc(e.name)}</span><span>›</span></button>`).join('')}` });
 }
 function pViewAs() {
   frame({ title: 'View as', body: `<div class="card hint">See and use the app as another role. You keep full edit rights.</div>
   <button class="tile" data-act="viewrole" data-role="treasurer" style="width:100%;font:inherit;text-align:left"><span>Treasurer</span><span>›</span></button>
   <button class="tile" data-act="viewrole" data-role="secretary" style="width:100%;font:inherit;text-align:left"><span>Secretary</span><span>›</span></button>
+  <button class="tile" data-act="viewrole" data-role="president_elect" style="width:100%;font:inherit;text-align:left"><span>President Elect</span><span>›</span></button>
+  <button class="tile" data-act="viewrole" data-role="past_president" style="width:100%;font:inherit;text-align:left"><span>Immediate Past President</span><span>›</span></button>
   <div class="card"><b>A director</b>${S.EV.map((e) => `<button class="tile" data-act="viewdir" data-id="${e.id}" style="width:100%;font:inherit;text-align:left;margin-top:8px"><span>${esc(e.name)}</span><span>›</span></button>`).join('')}</div>` });
 }
 async function pPeople() {
   frame({ title: 'People and access', body: '' }); loading();
-  const users = (await F.list('users')).sort((a, b) => (a.portfolio || '').localeCompare(b.portfolio || ''));
-  frame({ title: 'People and access', body: `<button class="btn" data-act="pplnew" style="flex:none">+ Add person</button><div class="hint">Only people on this list can sign in, with the Google email shown.</div>
-  ${users.map((u) => `<button class="tile" data-act="pplEdit" data-id="${esc(u.id)}" style="width:100%;font:inherit;text-align:left;height:auto;padding:10px 14px"><span>${esc(u.portfolio)}<br><span class="hint">${esc(u.name || '')} · ${esc(u.id)}</span></span>${pill(u.active === false ? 'Inactive' : ROLE_LABEL[u.role] || u.role, u.active === false ? 'red' : u.role === 'director' ? 'blue' : 'green')}</button>`).join('')}` });
+  const users = (await F.list('users')).sort((a, b) => ROLE_ORDER.indexOf(a.role) - ROLE_ORDER.indexOf(b.role) || portfolioOf(a).localeCompare(portfolioOf(b)));
   S.users = users;
+  const group = (role) => {
+    const g = users.filter((u) => u.role === role); if (!g.length) return '';
+    return `<div class="lbl" style="margin-top:6px">${esc(ROLE_LABEL[role])}${role === 'director' ? 's' : ''} (${g.length})</div>` + g.map((u) => `<button class="tile" data-act="pplEdit" data-id="${esc(u.id)}" style="width:100%;font:inherit;text-align:left;height:auto;padding:10px 14px"><span><b>${esc(portfolioOf(u))}</b><br><span>${esc(u.name || 'No name')}</span><br><span class="hint">${esc(u.id)}</span></span>${u.active === false ? pill('Inactive', 'red') : ''}</button>`).join('');
+  };
+  const known = ROLE_ORDER.map(group).join('');
+  frame({ title: 'People and access', body: `<button class="btn" data-act="pplnew" style="flex:none">+ Add person</button><div class="hint">Only people on this list can sign in, with the Google email shown.</div>${known || '<div class="card hint">No one added yet.</div>'}` });
+}
+function roleChoices() {
+  return [['Office-bearers', [['role:president', 'President'], ['role:past_president', 'Immediate Past President (read-only)'], ['role:president_elect', 'President Elect (Ashirwad Samaroh, MDR)'], ['role:secretary', 'Secretary (AGM)'], ['role:treasurer', 'Treasurer']]],
+    ['Directors', S.EV.filter((e) => e.owner === 'director').map((e) => ['dir:' + e.id, e.name])]];
 }
 function personSheet(u) {
   const isNew = !u;
-  u = u || { role: 'director', portfolio: S.EV[0].name, active: true, name: '' };
-  const ports = [...S.EV.map((e) => e.name), ...EXTRA_PORTFOLIOS];
+  u = u || { role: 'director', active: true, name: '' };
+  const cur = u.role === 'director' ? (S.EVM[u.eventId] ? 'dir:' + u.eventId : '') : 'role:' + u.role;
+  const opts = roleChoices().map(([g, items]) => `<optgroup label="${esc(g)}">${items.map(([v, n]) => `<option value="${v}" ${cur === v ? 'selected' : ''}>${esc(n)}</option>`).join('')}</optgroup>`).join('');
   document.body.insertAdjacentHTML('beforeend', `<div class="dim" data-act="sheetclose"></div><div class="sheet" role="dialog" aria-label="Person">
   <div class="row"><b style="font-size:18px">${isNew ? 'Add person' : 'Edit person'}</b><button class="lnk" data-act="sheetclose">Close</button></div>
   ${field('p-name', 'Name', u.name)}
   ${field('p-email', 'Google email', u.id || '', `type="email" ${isNew ? '' : 'disabled'}`)}
-  <div class="field"><label class="lbl" for="p-role">Role</label><select class="in" id="p-role"><option value="director" ${u.role === 'director' ? 'selected' : ''}>Director</option><option value="secretary" ${u.role === 'secretary' ? 'selected' : ''}>Secretary</option><option value="treasurer" ${u.role === 'treasurer' ? 'selected' : ''}>Treasurer</option><option value="president" ${u.role === 'president' ? 'selected' : ''}>President</option></select></div>
-  <div class="field"><label class="lbl" for="p-port">Portfolio (for a Director)</label><select class="in" id="p-port">${ports.map((p) => `<option ${u.portfolio === p ? 'selected' : ''}>${esc(p)}</option>`).join('')}</select></div>
+  <div class="field"><label class="lbl" for="p-role">Role / portfolio</label><select class="in" id="p-role"><option value="" ${cur ? '' : 'selected'} disabled>Choose…</option>${opts}</select>${!isNew && !cur ? `<div class="hint bad">The old portfolio "${esc(u.portfolio || '')}" no longer exists. Choose a new one.</div>` : ''}</div>
   <label class="chk" style="border:0"><input type="checkbox" id="p-active" ${u.active !== false ? 'checked' : ''}><span>Active (can sign in)</span></label>
   <button class="btn" data-act="pplsave" data-new="${isNew ? 1 : 0}" style="flex:none">Save</button>
   ${isNew ? '' : '<button class="btn red" data-act="ppldel" data-id="' + esc(u.id) + '" style="flex:none">Remove access</button>'}</div>`);
 }
 
 // =====================================================================
+// IMMEDIATE PAST PRESIDENT (read-only)
+// =====================================================================
+function ppEvents() {
+  frame({ title: 'Events', body: `<div class="card hint">Open an event to read its budget, projection, ideas and timeline, and to add your suggestions.</div>${S.EV.map((e) => `<button class="tile" data-act="ppopen" data-id="${e.id}" style="width:100%;font:inherit;text-align:left;height:auto;padding:10px 14px"><span><b>${esc(e.name)}</b>${e.sub ? `<br><span class="hint">${esc(e.sub)}</span>` : ''}</span><span>›</span></button>`).join('')}` });
+}
+async function ppMeetings() {
+  const arg = location.hash.split('/')[2] || '';
+  frame({ title: 'BOD meetings', body: '' }); loading();
+  if (arg) {
+    const m = await F.get('meetings/' + arg);
+    frame({ title: m ? m.title : 'Meeting', body: m ? `<div class="card"><div class="lbl">${esc(fmtDate(m.date))}</div>${m.where ? `<div>${esc(m.where)}</div>` : ''}</div>${m.agenda ? `<div class="card"><b>Agenda</b><div style="white-space:pre-wrap;margin-top:6px">${esc(m.agenda)}</div></div>` : ''}<a class="btn alt" href="#/meetings" style="flex:none">Back</a>` : '<div class="card">Not found.</div>' });
+    return;
+  }
+  const [rows0, mm] = await Promise.all([F.list('meetings'), F.list('memberMeets')]);
+  const rows = rows0.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+  frame({ title: 'BOD meetings', body: `${rows.map((m) => `<a class="tile" href="#/meetings/${m.id}"><span>${esc(m.title)}<br><span class="hint">${esc(fmtDate(m.date))}</span></span><span>›</span></a>`).join('') || '<div class="card hint">No meetings planned.</div>'}
+  ${mm.length ? `<div class="card"><b>New member meets</b>${mm.sort((a, b) => (a.date || '').localeCompare(b.date || '')).map((m) => `<div class="row line"><span>${esc(m.title || 'New member meet')}<br><span class="hint">${esc(m.where || '')}</span></span><span class="pill blue">${esc(fmtDate(m.date))}</span></div>`).join('')}</div>` : ''}` });
+}
+
+// =====================================================================
+// PRESIDENT ELECT: MDR (new member meets and waiting list)
+// =====================================================================
+const WL_STATUS = { waiting: ['Waiting', 'amber'], invited: ['Invited', 'blue'], joined: ['Joined', 'green'], dropped: ['Dropped', 'gray'] };
+async function pMdr() {
+  const sub = location.hash.split('/')[2] || 'waitlist';
+  const seg = `<nav class="seg" aria-label="MDR sections"><a href="#/mdr/waitlist" class="${sub === 'waitlist' ? 'on' : ''}">Waiting list</a><a href="#/mdr/meets" class="${sub === 'meets' ? 'on' : ''}">New member meets</a></nav>`;
+  frame({ title: 'MDR', sub: 'Membership', body: seg + '<div class="lbl">Loading…</div>' });
+  const canWait = ['president_elect', 'president', 'past_president'].includes(S.eff.role);
+  const ro = RO(), Row = (a, id) => (ro ? 'div' : 'button') + (ro ? '' : ` data-act="${a}" data-id="${id}"`);
+  if (sub === 'meets') {
+    const rows = (await F.list('memberMeets')).sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+    S.meets = rows;
+    frame({ title: 'MDR', sub: 'Membership', body: `${seg}${ro ? '' : '<button class="btn" data-act="mmnew" style="flex:none">+ Schedule a new member meet</button>'}<div class="hint">Planned with the Secretary and the President. The Secretary can see these under Meetings.</div>
+    ${rows.map((m) => `<${Row('mmedit', m.id)} class="tile" style="width:100%;font:inherit;text-align:left;height:auto;padding:10px 14px"><span><b>${esc(m.title || 'New member meet')}</b><br><span class="hint">${esc(fmtDate(m.date))}${m.where ? ' · ' + esc(m.where) : ''}</span></span>${ro ? '' : '<span>›</span>'}</${ro ? 'div' : 'button'}>`).join('') || '<div class="card hint">No meets scheduled.</div>'}` });
+    return;
+  }
+  if (!canWait) { frame({ title: 'MDR', body: '<div class="card hint">The waiting list is not available for this role.</div>' }); return; }
+  const rows = (await F.list('waitlist')).sort((a, b) => (a.added || '').localeCompare(b.added || ''));
+  S.wait = rows;
+  const open = rows.filter((r) => (r.status || 'waiting') === 'waiting').length;
+  frame({ title: 'MDR', sub: 'Membership', body: `${seg}<div class="grid2"><div class="card"><div class="lbl">Waiting</div><div class="big">${open}</div></div><div class="card"><div class="lbl">Total on list</div><div class="big">${rows.length}</div></div></div>
+  <div class="grid2">${ro ? '' : '<button class="btn" data-act="wlnew">+ Add to list</button>'}<button class="btn alt" data-act="wlcsv">Export (CSV)</button></div>
+  <div class="hint">Saved in the chapter database. Only the President Elect, the President and the Immediate Past President (read-only) can open this list. Names and numbers are never put in the public site files.</div>
+  ${rows.map((r, i) => { const [t, c] = WL_STATUS[r.status || 'waiting']; return `<${Row('wledit', r.id)} class="tile" style="width:100%;font:inherit;text-align:left;height:auto;padding:10px 14px"><span><b>${i + 1}. ${esc(r.name)}</b><br><span class="hint">${esc(r.mobile || '')}${r.reference ? ' · Ref: ' + esc(r.reference) : ''}</span></span>${pill(t, c)}</${ro ? 'div' : 'button'}>`; }).join('') || '<div class="card hint">The list is empty.</div>'}` });
+}
+function wlSheet(r) {
+  const isNew = !r; r = r || { status: 'waiting' };
+  document.body.insertAdjacentHTML('beforeend', `<div class="dim" data-act="sheetclose"></div><div class="sheet" role="dialog" aria-label="Waiting list entry">
+  <div class="row"><b style="font-size:18px">${isNew ? 'Add to waiting list' : 'Edit entry'}</b><button class="lnk" data-act="sheetclose">Close</button></div>
+  ${field('w-name', 'Name', r.name || '')}${field('w-mobile', 'Mobile number', r.mobile || '', 'type="tel" inputmode="tel"')}${field('w-ref', 'Reference (who referred)', r.reference || '')}
+  <div class="field"><label class="lbl" for="w-status">Status</label><select class="in" id="w-status">${Object.entries(WL_STATUS).map(([k, [t]]) => `<option value="${k}" ${(r.status || 'waiting') === k ? 'selected' : ''}>${t}</option>`).join('')}</select></div>
+  ${area('w-note', 'Notes (optional)', r.note || '', 'style="min-height:70px"')}
+  <button class="btn" data-act="wlsave" data-id="${r.id || ''}" style="flex:none">Save</button>
+  ${isNew ? '' : `<button class="btn red" data-act="wldel" data-id="${r.id}" style="flex:none">Delete entry</button>`}</div>`);
+}
+function mmSheet(m) {
+  const isNew = !m; m = m || {};
+  document.body.insertAdjacentHTML('beforeend', `<div class="dim" data-act="sheetclose"></div><div class="sheet" role="dialog" aria-label="New member meet">
+  <div class="row"><b style="font-size:18px">${isNew ? 'New member meet' : 'Edit meet'}</b><button class="lnk" data-act="sheetclose">Close</button></div>
+  ${field('mm-t', 'Title', m.title || 'New member meet')}${field('mm-d', 'Date', m.date || '', 'type="date"')}${field('mm-w', 'Time and venue', m.where || '')}${area('mm-n', 'Notes', m.note || '', 'style="min-height:80px"')}
+  <button class="btn" data-act="mmsave" data-id="${m.id || ''}" style="flex:none">Save</button>
+  <button class="btn alt" data-act="mmshare" style="flex:none;background:#E3F6EA;border-color:#9ED7B2;color:#0F5C32">Share on WhatsApp</button>
+  ${isNew ? '' : `<button class="btn red" data-act="mmdel" data-id="${m.id}" style="flex:none">Delete</button>`}</div>`);
+}
+
+// =====================================================================
 // ROUTING AND SESSION
 // =====================================================================
 const PAGES = {
+  past_president: { home: pHome, events: ppEvents, event: dEvent, meetings: ppMeetings, mom: momPage, mdr: pMdr },
   director: { home: dHome, event: dEvent, calendar: dCalendar, mom: momPage },
-  secretary: { home: sHome, calendar: sCalendar, meetings: sMeetings, mom: momPage },
+  president_elect: { home: dHome, event: dEvent, mdr: pMdr, calendar: dCalendar, mom: momPage },
+  secretary: { home: sHome, event: dEvent, calendar: sCalendar, meetings: sMeetings, mom: momPage },
   treasurer: { home: tHome, year: tYear, budgets: tBudgets, review: tReview },
   president: { home: pHome, events: pEvents, people: pPeople, viewas: pViewAs },
 };
@@ -554,7 +653,7 @@ async function boot(user) {
   try { me = await F.get('users/' + user.email.toLowerCase()); } catch (e) { console.error(e); }
   if (!me || me.active === false) { viewLogin({ title: 'Access not set up', text: `${user.email} is not on the director list. Ask the President to add this email, then sign in again.`, out: true }); return; }
   me.id = user.email.toLowerCase();
-  S.me = me; S.eff = { role: me.role, eventId: me.eventId || eventIdFor(me.portfolio) };
+  S.me = me; S.eff = { role: me.role, eventId: me.role === 'director' ? (me.eventId || eventIdFor(me.portfolio)) : ownedEvent(me.role) };
   try { S.settings = { ...S.CFG.defaults, ...((await F.get('settings/year')) || {}) }; } catch (e) { S.settings = { ...S.CFG.defaults }; }
   if (!location.hash) location.hash = '#/home';
   route();
@@ -568,7 +667,7 @@ const ACT = {
   signin: async () => { try { await F.login(); } catch (e) { if (e.code !== 'auth/popup-closed-by-user') toast('Sign-in failed: ' + e.code, true); } },
   signout: async () => { S.me = null; S.eff = null; location.hash = ''; await F.logout(); },
   exitview: () => { S.eff = { role: 'president', eventId: '' }; location.hash = '#/home'; route(); },
-  viewrole: (el) => { S.eff = { role: el.dataset.role, eventId: '' }; location.hash = '#/home'; route(); },
+  viewrole: (el) => { S.eff = { role: el.dataset.role, eventId: ownedEvent(el.dataset.role) }; location.hash = '#/home'; route(); },
   viewdir: (el) => { S.eff = { role: 'director', eventId: el.dataset.id }; location.hash = '#/event/projection'; route(); },
 
   // projection
@@ -654,6 +753,38 @@ const ACT = {
   rvapprove: async (el) => { await F.put('projections/' + el.dataset.id, { status: 'approved', comment: '' }); toast('Approved'); location.hash = '#/review'; },
   rvreturn: async (el) => { const c = prompt('Comment for the director (what to fix)?'); if (c === null) return; await F.put('projections/' + el.dataset.id, { status: 'returned', comment: c }); toast('Returned to the director'); location.hash = '#/review'; },
 
+  ppopen: (el) => { S.eff.eventId = el.dataset.id; location.hash = '#/event/bylaws'; },
+  sgadd: async (el) => {
+    const text = val('sg-text').trim(); if (!text) { toast('Write your suggestion first', true); return; }
+    await F.put('suggestions/' + uid(), { eventId: el.dataset.id, text, role: S.me.role, created: new Date().toISOString() });
+    toast('Suggestion added'); await subSuggest(S.EVM[el.dataset.id]);
+  },
+  sgdel: async (el) => { if (!confirm('Delete this suggestion?')) return; await F.del('suggestions/' + el.dataset.id); toast('Deleted'); await subSuggest(S.EVM[el.dataset.ev]); },
+
+  // MDR
+  wlnew: () => wlSheet(null),
+  wledit: (el) => wlSheet(S.wait.find((r) => r.id === el.dataset.id)),
+  wlsave: async (el) => {
+    const name = val('w-name').trim(); if (!name) { toast('Enter a name', true); return; }
+    const id = el.dataset.id || uid(); const old = (S.wait || []).find((r) => r.id === id);
+    await F.put('waitlist/' + id, { name, mobile: val('w-mobile').trim(), reference: val('w-ref').trim(), status: val('w-status'), note: val('w-note').trim(), added: old ? old.added : new Date().toISOString().slice(0, 10) });
+    ACT.sheetclose(); toast('Saved'); pMdr();
+  },
+  wldel: async (el) => { if (!confirm('Delete this entry?')) return; await F.del('waitlist/' + el.dataset.id); ACT.sheetclose(); toast('Deleted'); pMdr(); },
+  wlcsv: () => {
+    const lines = [['No', 'Name', 'Mobile', 'Reference', 'Status', 'Added', 'Notes'], ...S.wait.map((r, i) => [i + 1, r.name, r.mobile, r.reference, (WL_STATUS[r.status || 'waiting'] || [''])[0], r.added, r.note])];
+    download('Membership_waiting_list_' + stamp() + '.csv', '\ufeff' + lines.map((l) => l.map(csvCell).join(',')).join('\r\n'), 'text/csv;charset=utf-8'); toast('Downloaded');
+  },
+  mmnew: () => mmSheet(null),
+  mmedit: (el) => mmSheet(S.meets.find((m) => m.id === el.dataset.id)),
+  mmsave: async (el) => { const id = el.dataset.id || uid(); await F.put('memberMeets/' + id, { title: val('mm-t'), date: val('mm-d'), where: val('mm-w'), note: val('mm-n') }); ACT.sheetclose(); toast('Saved. You can share it on WhatsApp from the meet.'); pMdr(); },
+  mmdel: async (el) => { if (!confirm('Delete this meet?')) return; await F.del('memberMeets/' + el.dataset.id); ACT.sheetclose(); toast('Deleted'); pMdr(); },
+  mmshare: () => {
+    const t = val('mm-t') || 'New member meet', d = val('mm-d'), w = val('mm-w'), n = val('mm-n').trim();
+    const msg = `*${t}*\n${d ? 'Date: ' + fmtDate(d) + '\n' : ''}${w ? 'Time and venue: ' + w + '\n' : ''}${n ? '\n' + n + '\n' : ''}\n- President Elect, MPF Uptown`;
+    window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+  },
+
   // president
   pplnew: () => personSheet(null),
   pplEdit: (el) => personSheet(S.users.find((u) => u.id === el.dataset.id)),
@@ -662,10 +793,14 @@ const ACT = {
     const isNew = el.dataset.new === '1';
     const email = (isNew ? val('p-email') : S.users.find((u) => u.id === document.getElementById('p-email').value).id).trim().toLowerCase();
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { toast('Enter a valid Google email', true); return; }
-    const role = val('p-role'); const portfolio = role === 'director' ? val('p-port') : ROLE_LABEL[role];
+    const pick = val('p-role'); if (!pick) { toast('Choose a role / portfolio', true); return; }
+    const [kind, key] = pick.split(':');
+    const role = kind === 'dir' ? 'director' : key;
+    const eventId = kind === 'dir' ? key : ownedEvent(role);
+    const portfolio = kind === 'dir' ? S.EVM[key].name : ROLE_LABEL[role];
     const active = document.getElementById('p-active').checked;
     if (email === S.me.id && (role !== 'president' || !active)) { toast('You cannot remove your own President access', true); return; }
-    await F.put('users/' + email, { email, name: val('p-name').trim(), role, portfolio, eventId: role === 'director' ? eventIdFor(portfolio) : '', active });
+    await F.put('users/' + email, { email, name: val('p-name').trim(), role, portfolio, eventId, active });
     ACT.sheetclose(); toast('Saved'); pPeople();
   },
   ppldel: async (el) => {

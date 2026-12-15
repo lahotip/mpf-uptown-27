@@ -52,6 +52,42 @@
    "why": "Bye-law"
   },
   {
+   "portfolio": "Immediate Past President",
+   "objective": "Knowledge handover",
+   "target": "Event playbooks in month 1; >= 10 lessons documented",
+   "why": "Three years of data now exist"
+  },
+  {
+   "portfolio": "Immediate Past President",
+   "objective": "Mentor the new Directors",
+   "target": "Mentor 2-3 first-time Directors",
+   "why": "Playbook"
+  },
+  {
+   "portfolio": "Immediate Past President",
+   "objective": "Event suggestions",
+   "target": "Give suggestions on the events through the Suggestions tab",
+   "why": "Read-only role with a voice on each event"
+  },
+  {
+   "portfolio": "President Elect",
+   "objective": "Ashirwad Samaroh",
+   "target": "Planned and delivered within the approved budget",
+   "why": "Owner of this event"
+  },
+  {
+   "portfolio": "President Elect",
+   "objective": "MDR: new member meets",
+   "target": "Schedule each new member meet with the Secretary and the President; keep a waiting list for membership (name, number, reference)",
+   "why": "Waiting list and meets are in the MDR tab"
+  },
+  {
+   "portfolio": "President Elect",
+   "objective": "Birthday and anniversary wishes",
+   "target": "Every member is wished on the day",
+   "why": "No budget for now"
+  },
+  {
    "portfolio": "Secretary",
    "objective": "AGM on time",
    "target": "Held by 31 Jan; never after 10 Feb",
@@ -92,36 +128,6 @@
    "objective": "Cash cushion",
    "target": "Contingency >= 5% of receipts; closing balance >= Rs 1,00,000",
    "why": "2025-26 closing balance Rs 74,494"
-  },
-  {
-   "portfolio": "Immediate Past President",
-   "objective": "Knowledge handover",
-   "target": "Event playbooks in month 1; >= 10 lessons documented",
-   "why": "Three years of data now exist"
-  },
-  {
-   "portfolio": "Immediate Past President",
-   "objective": "Mentor the new Directors",
-   "target": "Mentor 2-3 first-time Directors",
-   "why": "Playbook"
-  },
-  {
-   "portfolio": "President Elect - MDR",
-   "objective": "Retention",
-   "target": ">= [90%] at renewal [baseline needed]",
-   "why": "Show-up of 55-78% is a risk signal"
-  },
-  {
-   "portfolio": "President Elect - MDR",
-   "objective": "Onboarding",
-   "target": "90-day journey for every new member; greetings on every birthday/anniversary",
-   "why": "Playbook"
-  },
-  {
-   "portfolio": "President Elect - MDR",
-   "objective": "Early warning",
-   "target": "Call members below 40% attendance in Q1",
-   "why": "Bye-law: 60% attendance norm"
   }
  ],
  "keyDates": [

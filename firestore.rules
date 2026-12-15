@@ -16,7 +16,15 @@ service cloud.firestore {
     function isSec()  { return signedIn() && role() == 'secretary'; }
     function isTres() { return signedIn() && role() == 'treasurer'; }
     function isOfficer() { return signedIn() && role() in ['president', 'secretary', 'treasurer']; }
-    function mine(eid) { return signedIn() && role() == 'director' && profile().eventId == eid; }
+    function isPast() { return signedIn() && role() == 'past_president'; }
+    function isPE()  { return signedIn() && role() == 'president_elect'; }
+    // the event(s) a person owns: a director's own event, the President Elect's Ashirwad Samaroh, the Secretary's AGM
+    function mine(eid) {
+      return signedIn() && (
+        (role() == 'director' && profile().eventId == eid)
+        || (role() == 'president_elect' && eid == 'ashirwad_samaroh')
+        || (role() == 'secretary' && eid == 'agm'));
+    }
 
     // ---- people and access: only the President manages ----
     match /users/{uid} {
@@ -39,13 +47,13 @@ service cloud.firestore {
 
     // ---- budget each director sees (copied when the Treasurer publishes) ----
     match /published/{eid} {
-      allow read: if isOfficer() || mine(eid);
+      allow read: if isOfficer() || isPast() || mine(eid);
       allow write: if isTres() || isPres();
     }
 
     // ---- expense projections ----
     match /projections/{eid} {
-      allow read: if isOfficer() || mine(eid);
+      allow read: if isOfficer() || isPast() || mine(eid);
       allow create: if isTres() || isPres()
         || (mine(eid) && request.resource.data.status in ['draft', 'submitted']);
       allow update: if isTres() || isPres()
@@ -57,7 +65,7 @@ service cloud.firestore {
 
     // ---- ideas, objectives chosen, task ticks ----
     match /plans/{eid} {
-      allow read: if isOfficer() || mine(eid);
+      allow read: if isOfficer() || isPast() || mine(eid);
       allow write: if isPres() || mine(eid);
     }
 
@@ -83,9 +91,29 @@ service cloud.firestore {
       allow write: if isSec() || isPres();
     }
 
+    // ---- MDR: membership waiting list (President Elect and President only) ----
+    match /waitlist/{id} {
+      allow read: if isPres() || isPE() || isPast();
+      allow write: if isPres() || isPE();
+    }
+
+    // ---- MDR: new member meets (President Elect, President, Secretary) ----
+    match /memberMeets/{id} {
+      allow read: if isPres() || isPE() || isSec() || isPast();
+      allow write: if isPres() || isPE() || isSec();
+    }
+
+    // ---- suggestions on an event: written by the Immediate Past President (or President),
+    //      read by the President and that event's owner ----
+    match /suggestions/{id} {
+      allow read: if isPres() || isPast() || mine(resource.data.eventId);
+      allow create: if (isPast() || isPres()) && request.resource.data.eventId is string;
+      allow update, delete: if isPres() || isPast();
+    }
+
     // ---- BOD meeting planner: office-bearers only ----
     match /meetings/{id} {
-      allow read: if isOfficer();
+      allow read: if isOfficer() || isPast();
       allow write: if isSec() || isPres();
     }
   }
