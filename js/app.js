@@ -1,4 +1,4 @@
-import * as F from './fb.js?v=5';
+import * as F from './fb.js?v=6';
 import { inr, num, receipts, allocation, ctxFor, qtyOf, rateOf, totals, addDays, fmtDate, templateLines } from './calc.js?v=5';
 
 const $app = document.getElementById('app');

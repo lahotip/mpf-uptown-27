@@ -9,7 +9,11 @@ const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
 export const db = getFirestore(app);
 
-export const login = () => signInWithPopup(auth, new GoogleAuthProvider());
+export const login = () => {
+  const provider = new GoogleAuthProvider();
+  provider.setCustomParameters({ prompt: 'select_account' });   // always show the account chooser
+  return signInWithPopup(auth, provider);
+};
 export const logout = () => signOut(auth);
 export const onUser = (cb) => onAuthStateChanged(auth, cb);
 
